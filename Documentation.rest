@@ -1,0 +1,102 @@
+
+Installation
+============
+
+
+Usage
+=====
+
+Update packages
+---------------
+
+Perform a basic update
+~~~~~~~~~~~~~~~~~~~~~~
+
+```
+linupdate
+```
+
+Perform a dist-upgrade update (Debian)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+```
+linupdate --dist-upgrade
+```
+
+
+Updating linupdate
+------------------
+
+Update linupdate
+~~~~~~~~~~~~~~~~
+
+```
+linupdate -u
+```
+
+Get current release version
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+```
+linupdate -v
+```
+
+
+
+
+
+
+Environment
+-----------
+
+Set environment
+~~~~~~~~~~~~~~~
+
+```
+linupdate --env ENV
+```
+
+
+Get current environment
+~~~~~~~~~~~~~~~~~~~~~~~
+
+```
+linupdate --env
+```
+
+Profile
+-------
+
+Set profile
+~~~~~~~~~~~
+
+```
+linupdate --profile
+```
+
+Get current profile
+~~~~~~~~~~~~~~~~~~~
+
+```
+linupdate --profile PROFILE
+```
+
+Modules
+-------
+
+List available modules
+~~~~~~~~~~~~~~~~~~~~~~
+
+```
+
+```
+
+Enable a module
+~~~~~~~~~~~~~~~
+
+Disable a module
+~~~~~~~~~~~~~~~~
+
+
+Module: repomanager
+~~~~~~~~~~~~~~~~~~~
