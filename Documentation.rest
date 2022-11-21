@@ -57,6 +57,36 @@ Perform a non-interactive update (cron, at...)
 linupdate --assume-yes --keep-oldconf
 ```
 
+Exclude package(s) from updating
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Packages must be separated by a comma.
+- You can use .* wilcard to match all packages name starting with specified pattern.
+
+```
+linupdate --exclude "httpd, mysql.*, php.*"
+```
+
+
+Exclude package(s) from updating on major release update
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This will exclude package(s) from being updated only if the available release version update is a major version.
+
+- Packages must be separated by a comma.
+- You can use .* wilcard to match all packages name starting with specified pattern.
+
+```
+linupdate --exclude-major "httpd, mysql.*, php.*"
+```
+
+**Notes**:
+
+Linupdate consider it's a major update if the first digit of the version is changing. E.g:
+
+- Current version is: 1.8.1
+- Available version is: 2.0.0
+
 
 #############################################################
 
@@ -184,7 +214,7 @@ linupdate --mod-exec MODULE
 #############################################################
 
 
-Module: repomanager
--------------------
+Module: reposerver
+------------------
 
 (WIP)
