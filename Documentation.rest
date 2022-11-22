@@ -40,12 +40,14 @@ Perform a basic update
 linupdate
 ```
 
+
 Perform a dist-upgrade (Debian)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ```
 linupdate --dist-upgrade
 ```
+
 
 Perform a non-interactive update (cron, at...)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -56,6 +58,15 @@ Perform a non-interactive update (cron, at...)
 ```
 linupdate --assume-yes --keep-oldconf
 ```
+
+
+Perform an update and ignore all packages exclusions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+```
+linupdate --ignore-exclude
+```
+
 
 Exclude package(s) from updating
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -101,12 +112,14 @@ Get current release version
 linupdate -v
 ```
 
+
 Update linupdate
 ~~~~~~~~~~~~~~~~
 
 ```
 linupdate -u
 ```
+
 
 Enable auto-update
 ~~~~~~~~~~~~~~~~~~
@@ -116,6 +129,7 @@ This will allow linupdate to self-update on every execution if a new release upd
 ```
 linupdate --enable-auto-update 
 ```
+
 
 Disable auto-update
 ~~~~~~~~~~~~~~~~~~~
@@ -139,6 +153,7 @@ Set profile
 ```
 linupdate --profile PROFILE
 ```
+
 
 Get current profile
 ~~~~~~~~~~~~~~~~~~~
@@ -182,12 +197,14 @@ List available modules
 linupdate --list-modules
 ```
 
+
 Enable a module
 ---------------
 
 ```
 linupdate --mod-enable MODULE
 ```
+
 
 Disable a module
 ----------------
@@ -196,12 +213,14 @@ Disable a module
 linupdate --mod-disable MODULE
 ```
 
+
 Print module's dedicated commands
 ---------------------------------
 
 ```
 linupdate --mod-exec MODULE --help
 ```
+
 
 Execute module's dedicated command
 ----------------------------------
@@ -212,3 +231,53 @@ linupdate --mod-exec MODULE
 
 
 #############################################################
+
+Agent
+=====
+
+Deploy **linupdate** main agent as a systemd service
+----------------------------------------------------
+
+```
+linupdate --agent-deploy
+```
+
+
+Start **linupdate** agent service
+---------------------------
+
+```
+linupdate --agent-start
+
+# Same as: systemctl start linupdate
+```
+
+
+Stop **linupdate** agent service
+--------------------------
+
+```
+linupdate --agent-stop
+
+# Same as: systemctl stop linupdate
+```
+
+
+Restart **linupdate** agent service
+-----------------------------
+
+```
+linupdate --agent-restart
+
+# Same as: systemctl restart linupdate
+```
+
+
+Enable **linupdate** agent service on boot
+------------------------------------
+
+```
+linupdate --agent-enable
+
+# Same as: systemctl enable linupdate
+```
