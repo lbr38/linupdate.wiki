@@ -1,8 +1,9 @@
-The linupdate **reposerver** module provides a connection between linupdate and a <a href="https://github.com/lbr38/repomanager">Repomanager</a> server.
+The linupdate **reposerver** module provides a connection between linupdate and a `Repomanager <https://github.com/lbr38/repomanager>`_ server.
 
 The **Manage hosts** parameter must be enabled on Repomanager's side.
 
-**Managing hosts**
+Managing hosts
+==============
 
 An host executing linupdate can send its system and packages informations to the Repomanager server, especially:
 - General information (Hostname, IP, Kernel, OS...)
@@ -15,11 +16,15 @@ If enabled, an agent can regulary send those informations to the reposerver.
 
 The **Manage hosts** tab on Repomanager regroup all hosts that have sended their informations:
 
-![alt text](https://github.com/lbr38/resources/raw/main/screenshots/repomanager/repomanager-5.png?raw=true)
-![alt text](https://github.com/lbr38/resources/raw/main/screenshots/repomanager/repomanager-3.png?raw=true)
+.. image:: https://github.com/lbr38/resources/raw/main/screenshots/repomanager/repomanager-5.png?raw=true
+   :target: https://github.com/lbr38/resources/raw/main/screenshots/repomanager/repomanager-5.png?raw=true
+
+.. image:: https://github.com/lbr38/resources/raw/main/screenshots/repomanager/repomanager-3.png?raw=true
+   :target: https://github.com/lbr38/resources/raw/main/screenshots/repomanager/repomanager-3.png?raw=true
 
 
-**Managing configuration profiles**
+Managing configuration profiles
+===============================
 
 The **Manage profiles** tab on Repomanager provides a way to create configuration profiles for hosts executing linupdate and registered to Repomanager.
 A profile can define packages to exclude from an update, services to restart after an update and repos sources configuration for hosts using that profile. It's a convenient way to manage multiple hosts with the same configuration and limit the risks on critical packages updates.
@@ -27,7 +32,7 @@ A profile can define packages to exclude from an update, services to restart aft
 Every time **linupdate** is executed, it gets its profile configuration (including repos conf and packages exclusions) from its reposerver.
 
 
-**How to register an host executing linupdate to a Repomanager server**
+**Register an host to a Repomanager server**
 
 Enable reposerver module:
 
