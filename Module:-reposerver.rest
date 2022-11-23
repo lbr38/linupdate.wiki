@@ -2,10 +2,13 @@ The linupdate **reposerver** module provides a connection between linupdate and 
 
 The **Manage hosts** parameter must be enabled on Repomanager's side.
 
-Managing hosts
-==============
+Repomanager
+===========
 
-An host executing linupdate can send its system and packages informations to the Repomanager server, especially:
+Managing hosts
+~~~~~~~~~~~~~~
+
+An host executing **linupdate** can send its system and packages informations to the **Repomanager** server, especially:
 - General information (Hostname, IP, Kernel, OS...)
 - Available packages for update
 - Installed packages
@@ -24,9 +27,9 @@ The **Manage hosts** tab on Repomanager regroup all hosts that have sended their
 
 
 Managing configuration profiles
-===============================
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The **Manage profiles** tab on Repomanager provides a way to create configuration profiles for hosts executing linupdate and registered to Repomanager.
+The **MANAGE PROFILES** tab on **Repomanager** provides a way to create configuration profiles for hosts executing **linupdate** and registered to **Repomanager**.
 A profile can define packages to exclude from an update, services to restart after an update and repos sources configuration for hosts using that profile. It's a convenient way to manage multiple hosts with the same configuration and limit the risks on critical packages updates.
 
 Every time **linupdate** is executed, it gets its profile configuration (including repos conf and packages exclusions) from its reposerver.
