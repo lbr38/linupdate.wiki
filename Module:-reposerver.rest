@@ -77,3 +77,11 @@ Check that linupdate main agent is running (either you can check how to deploy i
 ```
 systemctl status linupdate
 ```
+
+Unregister a host from a Repomanager server
+===========================================
+
+```
+linupdate --mod-configure reposerver --unregister
+```
+
