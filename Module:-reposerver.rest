@@ -55,10 +55,10 @@ linupdate --mod-disable reposerver
 Configure reposerver module
 ===========================
 
-Configure target reposerver URL and fail-level.
+Configure target reposerver URL and fail-level then ask the reposerver to send its configuration.
 
 ```
-linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3
+linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3 --get-server-conf
 ```
 
 **Notes**:
