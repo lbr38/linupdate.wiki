@@ -156,5 +156,22 @@ linupdate --mod-configure reposerver --agent-watch-enable
 
 **Notes**:
 
-- No firewall configuration is required on the host. The Repomanager server uses a specific ping message to ask the host to execute a specific action.
+- No firewall configuration is required on the host as the Repomanager server uses a specific ping message to ask the host to execute the required action.
 
+
+Disable watching request from the reposerver
+============================================
+
+```
+linupdate --mod-configure reposerver --agent-watch-disable
+```
+
+
+Watching request from the reposerver on a specific interface
+============================================================
+
+E.g: watch Repomanager requests incoming from the eth2 interface.
+
+```
+linupdate --mod-configure reposerver --agent-watch-int eth2
+```
