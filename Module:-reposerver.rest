@@ -36,18 +36,12 @@ A profile can define packages to exclude from an update, services to restart aft
 Every time **linupdate** is executed, it gets its profile configuration (including repos conf and packages exclusions) from its reposerver.
 
 
-############################################
-
-
 Enable reposerver module
 ========================
 
 ```
 linupdate --mod-enable reposerver
 ```
-
-
-############################################
 
 
 Disable reposerver module
@@ -58,9 +52,6 @@ linupdate --mod-disable reposerver
 ```
 
 
-############################################
-
-
 Configure reposerver module
 ===========================
 
@@ -69,9 +60,6 @@ Configure target reposerver URL and params:
 ```
 linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3 --allow-conf-update yes --allow-repos-update yes --allow-overwrite no
 ```
-
-
-############################################
 
 
 Register a host to a Repomanager server
@@ -95,10 +83,7 @@ linupdate --mod-configure reposerver --send-general-status    # send host's glob
 linupdate --mod-configure reposerver --send-full-status       # send host's packages inventory and events history
 ```
 
-You can enable reposerver agent to regulary send those informations. See `Enable reposerver agent <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module>`_
-
-
-############################################
+You can enable reposerver agent to regulary send those informations. See `Enable reposerver agent <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent>`_
 
 
 Unregister a host from a Repomanager server
@@ -109,7 +94,37 @@ linupdate --mod-configure reposerver --unregister
 ```
 
 
-############################################
+Send global informations to the reposerver
+==========================================
+
+```
+linupdate --mod-configure reposerver --send-general-status
+```
+
+
+Send packages informations to the reposerver
+============================================
+
+It will send all host's packages informations and history (installed, updated, uninstalled...)
+
+```
+linupdate --mod-configure reposerver --send-full-history
+```
+
+
+Send all informations to the reposerver
+=======================================
+
+Same as `Send global informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent>`_ and `Send packages informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent>`_
+
+```
+linupdate --mod-configure reposerver --send-full-status
+```
+
+
+
+
+
 
 
 Enable reposerver agent
@@ -129,8 +144,5 @@ Be sure that linupdate main agent is running (either you can check how to deploy
 ```
 systemctl status linupdate
 ```
-
-
-############################################
 
 
