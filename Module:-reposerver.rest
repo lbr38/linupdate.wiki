@@ -115,16 +115,11 @@ linupdate --mod-configure reposerver --send-full-history
 Send all informations to the reposerver
 =======================================
 
-Same as `Send global informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent>`_ and `Send packages informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent>`_
+Same as `Send global informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-global-informations-to-the-reposerver>`_ and `Send packages informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver>`_
 
 ```
 linupdate --mod-configure reposerver --send-full-status
 ```
-
-
-
-
-
 
 
 Enable reposerver agent
@@ -145,4 +140,21 @@ Be sure that linupdate main agent is running (either you can check how to deploy
 systemctl status linupdate
 ```
 
+
+Enable watching request from the reposerver
+===========================================
+
+The Repomanager server can send requests to the host executing linupdate with the reposerver module and agent enabled. Including:
+
+- Requesting the host to update its packages.
+- Requesting the host to send its global informations.
+- Requesting the host to send its packages informations.
+
+```
+linupdate --mod-configure reposerver --agent-watch-enable
+```
+
+**Notes**:
+
+- No firewall configuration is required on the host. The Repomanager server uses a specific ping message to ask the host to execute a specific action.
 
