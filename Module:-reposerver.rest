@@ -36,14 +36,33 @@ A profile can define packages to exclude from an update, services to restart aft
 Every time **linupdate** is executed, it gets its profile configuration (including repos conf and packages exclusions) from its reposerver.
 
 
-Register a host to a Repomanager server
-=======================================
+############################################
 
-First enable reposerver module:
+
+Enable reposerver module
+========================
 
 ```
 linupdate --mod-enable reposerver
 ```
+
+
+############################################
+
+
+Disable reposerver module
+=========================
+
+```
+linupdate --mod-disable reposerver
+```
+
+
+############################################
+
+
+Configure reposerver module
+===========================
 
 Configure target reposerver URL and params:
 
@@ -51,7 +70,14 @@ Configure target reposerver URL and params:
 linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3 --allow-conf-update yes --allow-repos-update yes --allow-overwrite no
 ```
 
-Register this host to Repomanager to retrieve an authentication Id+token.
+Register a host to a Repomanager server
+=======================================
+
+- Reposerver module must be enabled. See `Enable reposerver module <https://github.com/lbr38/linupdate>`_ 
+- Target reposerver must be configured. See `Configure reposerver module <https://github.com/lbr38/linupdate>`_
+
+
+Register host to Repomanager to retrieve an authentication Id+token:
 
 ```
 linupdate --mod-configure reposerver --register
@@ -65,6 +91,15 @@ Send informations to the server:
 linupdate --mod-configure reposerver --send-general-status    # send host's global informations 
 linupdate --mod-configure reposerver --send-full-status       # send host's packages inventory and events history
 ```
+
+
+
+
+
+
+
+
+
 
 Deploy and enable reposerver agent:
 
