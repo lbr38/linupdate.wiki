@@ -63,7 +63,7 @@ linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 
 
 **Notes**:
 
-- Fail-level defines the module criticality (between 1 and 3)
+- Fail-level defines the module criticality (between 1 and 3):
 
     1: linupdate stops no matter the module error (disabled module, the target reposerver does not handle the same package type, minor or critical error...)
     
