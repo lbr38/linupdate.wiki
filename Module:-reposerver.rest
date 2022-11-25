@@ -55,11 +55,18 @@ linupdate --mod-disable reposerver
 Configure reposerver module
 ===========================
 
-Configure target reposerver URL and params:
+Configure target reposerver URL and fail-level.
 
 ```
-linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3 --allow-conf-update yes --allow-repos-update yes --allow-overwrite no
+linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3
 ```
+
+**Notes**:
+
+- Fail-level defines the module criticality (between 1 and 3)
+    1: linupdate stops no matter the module error (disabled module, the target reposerver does not handle the same package type, minor or critical error...)"
+    2: linupdate stops on module critical error (continues on minor error)"
+    3: linupdate continues even in case of module critical error"
 
 
 Register a host to a Repomanager server
@@ -167,8 +174,8 @@ linupdate --mod-configure reposerver --agent-watch-disable
 ```
 
 
-Watching request from the reposerver on a specific interface
-============================================================
+Watching request incoming from the reposerver on a specific interface
+=====================================================================
 
 E.g: watch Repomanager requests incoming from the eth2 interface.
 
