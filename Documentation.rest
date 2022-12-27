@@ -49,7 +49,7 @@ linupdate --dist-upgrade
 ```
 
 
-Perform a non-interactive update (cron, at...)
+Perform a non-interactive update (with cron, at...)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - The **--assume-yes** param must be specified to avoid any confirmation prompt.
