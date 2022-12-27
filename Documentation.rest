@@ -226,7 +226,7 @@ Execute module's dedicated command
 ----------------------------------
 
 ```
-linupdate --mod-exec MODULE 
+linupdate --mod-exec MODULE COMMAND
 ```
 
 
