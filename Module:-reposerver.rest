@@ -35,6 +35,9 @@ A profile can define packages to exclude from an update, services to restart aft
 
 Every time **linupdate** is executed, it gets its profile configuration (including repos conf and packages exclusions) from its reposerver.
 
+.. image:: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/repomanager/documentation/profiles/manage-profiles.png
+   :target: https://raw.githubusercontent.com/lbr38/resources/main/screenshots/repomanager/documentation/profiles/manage-profiles.png
+
 
 Enable reposerver module
 ========================
