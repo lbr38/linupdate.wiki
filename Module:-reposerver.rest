@@ -81,10 +81,10 @@ Register a host to a Repomanager server
 - Reposerver module must be enabled. See `Enable reposerver module <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module>`_ 
 - Target reposerver must be configured. See `Configure reposerver module <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-reposerver-module>`_
 
-Register host to Repomanager to retrieve an authentication Id+token:
+Register host to Repomanager to retrieve an authentication id+token (you'll need an API key from a Repomanager user):
 
 ```
-linupdate --mod-configure reposerver --register
+linupdate --mod-configure reposerver --api-key <API-KEY> --register
 ```
 
 From here, the host should become visible from the **MANAGE HOSTS** tab on the Repomanager's web interface.
