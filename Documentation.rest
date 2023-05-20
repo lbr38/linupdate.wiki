@@ -152,19 +152,18 @@ linupdate -v
 Profile
 -------
 
-Set profile
-~~~~~~~~~~~
-
-```
-linupdate --profile <PROFILE>
-```
-
-
 Get current profile
 ~~~~~~~~~~~~~~~~~~~
 
 ```
 linupdate --profile
+```
+
+Set profile
+~~~~~~~~~~~
+
+```
+linupdate --profile <PROFILE>
 ```
 
 #############################################################
@@ -173,19 +172,18 @@ linupdate --profile
 Environment
 -----------
 
-Set environment
-~~~~~~~~~~~~~~~
-
-```
-linupdate --env <ENV>
-```
-
-
 Get current environment
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 ```
 linupdate --env
+```
+
+Set environment
+~~~~~~~~~~~~~~~
+
+```
+linupdate --env <ENV>
 ```
 
 
