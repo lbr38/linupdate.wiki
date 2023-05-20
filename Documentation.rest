@@ -2,20 +2,53 @@
 Installation
 ============
 
-Clone the project
+Login as **root** or use **sudo** to proceed installation.
+
+**Installation on a Debian system:**
+
+1. Add linupdate repository key:
 
 ```
-git clone https://github.com/lbr38/linupdate.git /tmp/linupdate
-
+curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
 ```
 
-Execute installation wizard
+2. Add linupdate repository:
 
 ```
-cd /tmp/linupdate
-./linupdate -i
+# For Debian 11
+echo "deb https://packages.bespin.ovh/repo/linupdate/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/repomanager-linupdate_bullseye_main.list
+
+# For Debian 10
+echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/repomanager-linupdate_buster_main.list
 ```
 
+3. Update and install:
+
+```
+apt update
+apt install linupdate
+```
+
+
+**Installation on a Redhat/CentOS system:**
+
+1. Add linupdate repository:
+
+```
+echo -e "[linupdate]
+name=linupdate repo on packages.bespin.ovh
+comment=linupdate repo on packages.bespin.ovh
+baseurl=https://packages.bespin.ovh/repo/linupdate_prod
+enabled=1
+gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+```
+
+2. Install:
+
+```
+yum install linupdate
+```
 
 #############################################################
 
@@ -72,7 +105,7 @@ Exclude package(s) from updating
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Packages must be separated by a comma.
-- You can use .* wilcard to match all packages name starting with specified pattern.
+- You can use .* regex to match all packages name starting with specified pattern.
 
 ```
 linupdate --exclude "httpd, mysql.*, php.*"
@@ -85,7 +118,7 @@ Exclude package(s) from updating on major release update
 This will exclude package(s) from being updated only if the available release version update is a major version.
 
 - Packages must be separated by a comma.
-- You can use .* wilcard to match all packages name starting with specified pattern.
+- You can use .* regex to match all packages name starting with specified pattern.
 
 ```
 linupdate --exclude-major "httpd, mysql.*, php.*"
@@ -113,34 +146,6 @@ linupdate -v
 ```
 
 
-Update linupdate
-~~~~~~~~~~~~~~~~
-
-```
-linupdate -u
-```
-
-
-Enable auto-update
-~~~~~~~~~~~~~~~~~~
-
-This will allow linupdate to self-update on every execution if a new release update is available.
-
-```
-linupdate --enable-auto-update 
-```
-
-
-Disable auto-update
-~~~~~~~~~~~~~~~~~~~
-
-This will disable linupdate self-update on every execution.
-
-```
-linupdate --disable-auto-update 
-```
-
-
 #############################################################
 
 
@@ -151,7 +156,7 @@ Set profile
 ~~~~~~~~~~~
 
 ```
-linupdate --profile PROFILE
+linupdate --profile <PROFILE>
 ```
 
 
@@ -172,7 +177,7 @@ Set environment
 ~~~~~~~~~~~~~~~
 
 ```
-linupdate --env ENV
+linupdate --env <ENV>
 ```
 
 
@@ -202,7 +207,7 @@ Enable a module
 ---------------
 
 ```
-linupdate --mod-enable MODULE
+linupdate --mod-enable <MODULE>
 ```
 
 
@@ -210,7 +215,7 @@ Disable a module
 ----------------
 
 ```
-linupdate --mod-disable MODULE
+linupdate --mod-disable <MODULE>
 ```
 
 
@@ -218,7 +223,7 @@ Print module's dedicated commands
 ---------------------------------
 
 ```
-linupdate --mod-exec MODULE --help
+linupdate --mod-exec <MODULE> --help
 ```
 
 
@@ -226,7 +231,7 @@ Execute module's dedicated command
 ----------------------------------
 
 ```
-linupdate --mod-exec MODULE COMMAND
+linupdate --mod-exec <MODULE> <MODULE_COMMAND>
 ```
 
 
