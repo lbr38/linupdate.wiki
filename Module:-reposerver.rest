@@ -61,7 +61,7 @@ Configure reposerver module
 Configure target reposerver URL and fail-level then ask the reposerver to send its configuration.
 
 ```
-linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3 --get-server-conf
+linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3
 ```
 
 **Notes**:
