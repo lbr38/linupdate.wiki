@@ -238,14 +238,6 @@ linupdate --mod-exec <MODULE> <MODULE_COMMAND>
 Agent
 =====
 
-Deploy **linupdate** main agent as a systemd service
-----------------------------------------------------
-
-```
-linupdate --agent-deploy
-```
-
-
 Start **linupdate** agent service
 ---------------------------
 
