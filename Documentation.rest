@@ -193,14 +193,6 @@ linupdate --env <ENV>
 Modules
 =======
 
-List available modules
-----------------------
-
-```
-linupdate --list-modules
-```
-
-
 Enable a module
 ---------------
 
