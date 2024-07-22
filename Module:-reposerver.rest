@@ -135,6 +135,26 @@ linupdate --mod-configure reposerver --send-full-status
 ```
 
 
+Enable retrieving packages configuration from the reposerver
+============================================================
+
+When enabled, linupdate will get its packages configuration (packages exclusions) from the Repomanager server.
+
+```
+linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
+```
+
+
+Enable retrieving repos configuration from the reposerver
+=========================================================
+
+When enabled, linupdate will get its repos configuration from the Repomanager server.
+
+```
+linupdate --mod-configure reposerver --get-repos-from-reposerver yes
+```
+
+
 Enable reposerver agent
 =======================
 
