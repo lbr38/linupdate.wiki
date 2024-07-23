@@ -72,7 +72,7 @@ linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 
     
     2: linupdate stops on module critical error (continues on minor error)
     
-    3: linupdate continues even in case of module critical error"
+    3: linupdate continues even in case of module critical error
 
 
 Register a host to a Repomanager server
@@ -140,6 +140,8 @@ Enable retrieving packages configuration from the reposerver
 
 When enabled, linupdate will get its packages configuration (packages exclusions) from the Repomanager server.
 
+Possible values: yes, no (default: yes)
+
 ```
 linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
 ```
@@ -149,6 +151,8 @@ Enable retrieving repos configuration from the reposerver
 =========================================================
 
 When enabled, linupdate will get its repos configuration from the Repomanager server.
+
+Possible values: yes, no (default: yes)
 
 ```
 linupdate --mod-configure reposerver --get-repos-from-reposerver yes
