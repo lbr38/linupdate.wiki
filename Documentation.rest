@@ -15,11 +15,14 @@ curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg 
 2. Add linupdate repository:
 
 ```
+# For Debian 12
+echo "deb https://packages.bespin.ovh/repo/linupdate/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
+
 # For Debian 11
-echo "deb https://packages.bespin.ovh/repo/linupdate/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/repomanager-linupdate_bullseye_main.list
+echo "deb https://packages.bespin.ovh/repo/linupdate/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
 
 # For Debian 10
-echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/repomanager-linupdate_buster_main.list
+echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
 ```
 
 3. Update and install:
@@ -74,8 +77,8 @@ linupdate
 ```
 
 
-Perform a dist-upgrade (Debian)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Perform update with dist-upgrade (Debian)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ```
 linupdate --dist-upgrade
@@ -83,10 +86,10 @@ linupdate --dist-upgrade
 
 
 Perform a non-interactive update (with cron, at...)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - The **--assume-yes** param must be specified to avoid any confirmation prompt.
-- The **--keep-oldconf** is recommended to keep current packages config files safe from being updated.
+- The **--keep-oldconf** is recommended to keep current packages config files safe from being updated (Debian only).
 
 ```
 linupdate --assume-yes --keep-oldconf
