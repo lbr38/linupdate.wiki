@@ -46,15 +46,6 @@ Enable reposerver module
 linupdate --mod-enable reposerver
 ```
 
-
-Disable reposerver module
-=========================
-
-```
-linupdate --mod-disable reposerver
-```
-
-
 Configure reposerver module
 ===========================
 
