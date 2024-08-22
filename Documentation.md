@@ -140,6 +140,13 @@ Linupdate consider it's a major update if the first digit of the version is chan
 
 ## Global configuration
 
+#### Print current configuration (from 3.x.x only)
+
+It will print the current configuration of linupdate and its enabled modules.
+
+```
+linupdate --show-conf
+```
 
 ### Profile and environment
 
@@ -169,6 +176,27 @@ linupdate --env
 linupdate --env <ENV>
 ```
 
+#### Enable or disable mail report (from 3.x.x only)
+
+Mail report is send on every update performed by linupdate. You may have a local mail server running on your system to send mail (e.g. postfix).
+
+```
+linupdate --mail-enable <true/false>
+```
+
+#### Get current mail recipient(s) (from 3.x.x only)
+
+```
+linupdate --get-mail-recipient
+```
+
+#### Set mail recipient(s) (from 3.x.x only)
+
+Multiple recipients can be specified by separating them with a comma.
+
+```
+linupdate --mail-recipient <EMAIL>
+```
 
 ## Modules
 
