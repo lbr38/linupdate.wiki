@@ -3,15 +3,15 @@
 
 ### Requirements
 
-**linupdate** ``3`` is regulary tested and should run fine on following systems with python3 installed:
+**linupdate** ``3`` is regulary tested and should run fine on following systems (**python3** required):
 
-- Debian 11, 12 and derivatives (Ubuntu, Mint, ...)
-- CentOS 8, 9 and derivatives (Rocky, Alma, ...)
+- **Debian 11, 12** and derivatives (Ubuntu, Mint, ...)
+- **CentOS 8, 9** and derivatives (Rocky, Alma, ...)
 
 Older OS can still run **linupdate** ``2.x.x`` (bash version) but will not be supported anymore:
 
-- Debian 10
-- CentOS 7
+- **Debian 10**
+- **CentOS 7**
 
 ### Package installation
 
