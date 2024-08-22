@@ -62,7 +62,7 @@ DEB and RPM packages are hosted on my personal repository.
 
 <details>
 
-   <summary><b>Linupdate 3</b> (python)</summary>
+   <summary><b>Linupdate 3.x.x</b> (python)</summary>
 
    COMING SOON
 
@@ -72,7 +72,7 @@ DEB and RPM packages are hosted on my personal repository.
 
 # Usage
 
-## Check for packages update
+## Check for available package updates
 
 ```
 linupdate --check-updates
@@ -86,11 +86,15 @@ linupdate --check-updates
 linupdate
 ```
 
+---
+
 #### Perform update with dist-upgrade (Debian)
 
 ```
 linupdate --dist-upgrade
 ```
+
+---
 
 #### Perform a non-interactive update (with cron, at...)
 
@@ -104,11 +108,15 @@ Notes:
 
 By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
 
+---
+
 #### Perform an update and ignore all packages exclusions
 
 ```
 linupdate --ignore-exclude
 ```
+
+---
 
 #### Exclude package(s) from updating
 
@@ -118,6 +126,8 @@ linupdate --ignore-exclude
 ```
 linupdate --exclude httpd,mysql.*,php.*
 ```
+
+---
 
 #### Exclude package(s) from updating on major release update
 
@@ -136,6 +146,36 @@ Linupdate consider it's a major update if the first digit of the version is chan
 
 - Current version is: 1.8.1
 - Available version is: 2.0.0
+
+---
+
+#### Restart service(s) after update (from 3.x.x only)
+
+Services must be separated by a comma. Services will be ignored if they are not installed on the system.
+
+```
+linupdate --restart-service httpd,mysql
+```
+
+---
+
+#### Change update method (from 3.x.x only)
+
+By default, linupdate will use **one_by_one** method to update packages, meaning that it will update packages one by one (using one dnf or apt command per package). Another **global** method is available to update all packages at once (using one dnf or apt command for all packages).
+
+```
+linupdate --set-update-method <one_by_one/global>
+```
+
+---
+
+#### Exit on package update error (from 3.x.x only)
+
+If set to **true** and when update method is **one_by_one**, linupdate will immediately exit if an error occurs during package update and do not update the remaining packages
+
+```
+linupdate --exit-on-package-update-error <true/false>
+```
 
 
 ## Global configuration
@@ -158,11 +198,15 @@ On a basic usage of linupdate, profile and environment are useless, but some mod
 linupdate --profile
 ```
 
+---
+
 #### Set profile
 
 ```
 linupdate --profile <PROFILE>
 ```
+
+---
 
 #### Get current environment
 
@@ -170,11 +214,15 @@ linupdate --profile <PROFILE>
 linupdate --env
 ```
 
+---
+
 #### Set environment
 
 ```
 linupdate --env <ENV>
 ```
+
+---
 
 #### Enable or disable mail report (from 3.x.x only)
 
@@ -184,11 +232,15 @@ Mail report is send on every update performed by linupdate. You may have a local
 linupdate --mail-enable <true/false>
 ```
 
+---
+
 #### Get current mail recipient(s) (from 3.x.x only)
 
 ```
 linupdate --get-mail-recipient
 ```
+
+---
 
 #### Set mail recipient(s) (from 3.x.x only)
 
@@ -206,11 +258,15 @@ linupdate --mail-recipient <EMAIL>
 linupdate --mod-list
 ```
 
+---
+
 #### Enable a module
 
 ```
 linupdate --mod-enable <MODULE>
 ```
+
+---
 
 #### Disable a module
 
@@ -218,11 +274,15 @@ linupdate --mod-enable <MODULE>
 linupdate --mod-disable <MODULE>
 ```
 
+---
+
 #### Print module's commands
 
 ```
 linupdate --mod-exec <MODULE> --help
 ```
+
+---
 
 #### Execute module's command
 
