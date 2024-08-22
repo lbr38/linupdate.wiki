@@ -1,0 +1,222 @@
+
+# Installation
+
+Login as **root** or use **sudo** to proceed installation.
+
+DEB and RPM packages are hosted on my personal repository.
+
+<details>
+
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+
+
+   **Installation on a Debian system:**
+
+   1. Add linupdate repository key:
+
+   ```
+   curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
+   ```
+
+   2. Add linupdate repository:
+
+   ```
+   # For Debian 12
+   echo "deb https://packages.bespin.ovh/repo/linupdate/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
+
+   # For Debian 11
+   echo "deb https://packages.bespin.ovh/repo/linupdate/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
+
+   # For Debian 10
+   echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
+   ```
+
+   3. Update and install:
+
+   ```
+   apt update
+   apt install linupdate
+   ```
+
+
+   **Installation on a Redhat/CentOS system:**
+
+   1. Add linupdate repository:
+
+   ```
+   echo -e "[linupdate]
+   name=linupdate repo on packages.bespin.ovh
+   baseurl=https://packages.bespin.ovh/repo/linupdate_prod
+   enabled=1
+   gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+   gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+   ```
+
+   2. Install:
+
+   ```
+   yum install linupdate
+   ```
+
+</details>
+
+<details>
+
+   <summary><b>Linupdate 3</b> (python)</summary>
+
+   COMING SOON
+
+</details>
+
+---
+
+# Usage
+
+## Check for packages update
+
+```
+linupdate --check-updates
+```
+
+## Update packages
+
+### Perform a basic update
+
+```
+linupdate
+```
+
+### Perform update with dist-upgrade (Debian)
+
+```
+linupdate --dist-upgrade
+```
+
+
+### Perform a non-interactive update (with cron, at...)
+
+The **-y** (assume yes) parameter must be specified to avoid any confirmation prompt.
+
+```
+linupdate -y
+```
+
+**Notes:**
+
+By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
+
+
+### Perform an update and ignore all packages exclusions
+
+```
+linupdate --ignore-exclude
+```
+
+
+### Exclude package(s) from updating
+
+- Packages must be separated by a comma.
+- You can use .* regex to match all packages name starting with specified pattern.
+
+```
+linupdate --exclude httpd,mysql.*,php.*
+```
+
+
+### Exclude package(s) from updating on major release update
+
+This will exclude package(s) from being updated only if the available release version update is a major version.
+
+- Packages must be separated by a comma.
+- You can use .* regex to match all packages name starting with specified pattern.
+
+```
+linupdate --exclude-major httpd,mysql.*,php.*
+```
+
+**Notes**:
+
+Linupdate consider it's a major update if the first digit of the version is changing. E.g:
+
+- Current version is: 1.8.1
+- Available version is: 2.0.0
+
+
+## Global configuration
+
+
+### Profile and environment
+
+On a basic usage of linupdate, profile and environment are useless, but some modules (e.g. reposerver) can use profile and environment to provide different configurations.
+
+#### Get current profile
+
+```
+linupdate --profile
+```
+
+#### Set profile
+
+```
+linupdate --profile <PROFILE>
+```
+
+#### Get current environment
+
+```
+linupdate --env
+```
+
+#### Set environment
+
+```
+linupdate --env <ENV>
+```
+
+
+## Modules
+
+### List available modules
+
+```
+linupdate --mod-list
+```
+
+
+### Enable a module
+
+```
+linupdate --mod-enable <MODULE>
+```
+
+
+### Disable a module
+
+```
+linupdate --mod-disable <MODULE>
+```
+
+
+### Print module's commands
+
+```
+linupdate --mod-exec <MODULE> --help
+```
+
+
+### Execute module's command
+
+```
+linupdate --mod-exec <MODULE> <MODULE_COMMAND>
+```
+
+
+# Agent
+
+**linupdate** agent is a **systemd service** that is running in background to execute actions on a regular basis.
+
+Check if the service is running
+
+```
+systemctl status linupdate
+```
