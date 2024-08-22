@@ -260,12 +260,18 @@ When enabled, linupdate will get its repos configuration from the reposerver.
 
 ## Agent
 
-### Enable reposerver agent
-
 When enabled, the reposerver agent will regulary send informations to **Repomanager**, including:
 
 - Host's general informations (OS, version, kernel..)
 - Host's packages informations (installed, available...) and history (installation, update, uninstallation...)
+
+Make sure that linupdate service is running :
+
+```
+systemctl status linupdate
+```
+
+### Enable reposerver agent
 
 <details>
    <summary><b>Linupdate 2.x.x</b> (bash)</summary>
@@ -284,12 +290,6 @@ When enabled, the reposerver agent will regulary send informations to **Repomana
    linupdate --mod-configure reposerver --agent-enable
    ```
 </details>
-
-Be sure that linupdate service is running :
-
-```
-systemctl status linupdate
-```
 
 ---
 
