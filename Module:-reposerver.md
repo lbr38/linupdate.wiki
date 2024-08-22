@@ -35,7 +35,7 @@ The **MANAGE PROFILES** tab provides a way to create configuration profiles for 
 
 ---
 
-## Reposerver module
+## Startup
 
 ### Enable reposerver module
 
@@ -121,16 +121,9 @@ From here, the host should become visible in the **MANAGE HOSTS** tab on Repoman
 
 You can enable reposerver agent to regulary send those informations. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent">Enable reposerver agent</a>
 
-
 ---
 
-### Unregister a host from reposerver
-
-```
-linupdate --mod-configure reposerver --unregister
-```
-
----
+## Send data to the reposerver
 
 ### Send general informations to the reposerver
 
@@ -264,6 +257,8 @@ When enabled, linupdate will get its repos configuration from the reposerver.
 </details>
 
 ---
+
+## Agent
 
 ### Enable reposerver agent
 
