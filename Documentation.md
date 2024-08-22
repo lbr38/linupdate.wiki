@@ -70,119 +70,11 @@ DEB and RPM packages are hosted on my personal repository.
 
 ---
 
-# Usage
-
-## Check for available package updates
-
-```
-linupdate --check-updates
-```
-
-## Update packages
-
-#### Perform a basic update
-
-```
-linupdate
-```
-
----
-
-#### Perform update with dist-upgrade (Debian)
-
-```
-linupdate --dist-upgrade
-```
-
----
-
-#### Perform a non-interactive update (with cron, at...)
-
-The **-y** (assume yes) parameter must be specified to avoid any confirmation prompt.
-
-```
-linupdate -y
-```
-
-Notes:
-
-By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
-
----
-
-#### Perform an update and ignore all packages exclusions
-
-```
-linupdate --ignore-exclude
-```
-
----
-
-#### Exclude package(s) from updating
-
-- Packages must be separated by a comma.
-- You can use .* regex to match all packages name starting with specified pattern.
-
-```
-linupdate --exclude httpd,mysql.*,php.*
-```
-
----
-
-#### Exclude package(s) from updating on major release update
-
-This will exclude package(s) from being updated only if the available release version update is a major version.
-
-- Packages must be separated by a comma.
-- You can use .* regex to match all packages name starting with specified pattern.
-
-```
-linupdate --exclude-major httpd,mysql.*,php.*
-```
-
-Notes:
-
-Linupdate consider it's a major update if the first digit of the version is changing. E.g:
-
-- Current version is: 1.8.1
-- Available version is: 2.0.0
-
----
-
-#### Restart service(s) after update (from 3.x.x only)
-
-Services must be separated by a comma. Services will be ignored if they are not installed on the system.
-
-```
-linupdate --restart-service httpd,mysql
-```
-
----
-
-#### Change update method (from 3.x.x only)
-
-By default, linupdate will use **one_by_one** method to update packages, meaning that it will update packages one by one (using one dnf or apt command per package). Another **global** method is available to update all packages at once (using one dnf or apt command for all packages).
-
-```
-linupdate --set-update-method <one_by_one/global>
-```
-
----
-
-#### Exit on package update error (from 3.x.x only)
-
-If set to **true** and when update method is **one_by_one**, linupdate will immediately exit if an error occurs during package update and do not update the remaining packages
-
-```
-linupdate --exit-on-package-update-error <true/false>
-```
-
-
-## Global configuration
+# Global configuration
 
 #### Print current configuration (from 3.x.x only)
 
-It will print the current configuration of linupdate and its enabled modules.
+It will print the current configuration of linupdate and its enabled modules in a YAML format.
 
 ```
 linupdate --show-conf
@@ -288,6 +180,116 @@ linupdate --mod-exec <MODULE> --help
 
 ```
 linupdate --mod-exec <MODULE> <MODULE_COMMAND>
+```
+
+---
+
+
+# Usage
+
+## Check for available package updates
+
+```
+linupdate --check-updates
+```
+
+## Update packages
+
+#### Perform a basic update
+
+```
+linupdate
+```
+
+---
+
+#### Perform update with dist-upgrade (Debian)
+
+```
+linupdate --dist-upgrade
+```
+
+---
+
+#### Perform a non-interactive update (with cron, at...)
+
+The **-y** (assume yes) parameter must be specified to avoid any confirmation prompt.
+
+```
+linupdate -y
+```
+
+Notes:
+
+By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
+
+---
+
+#### Perform an update and ignore all packages exclusions
+
+```
+linupdate --ignore-exclude
+```
+
+---
+
+#### Exclude package(s) from updating
+
+- Packages must be separated by a comma.
+- You can use .* regex to match all packages name starting with specified pattern.
+
+```
+linupdate --exclude httpd,mysql.*,php.*
+```
+
+---
+
+#### Exclude package(s) from updating on major release update
+
+This will exclude package(s) from being updated only if the available release version update is a major version.
+
+- Packages must be separated by a comma.
+- You can use .* regex to match all packages name starting with specified pattern.
+
+```
+linupdate --exclude-major httpd,mysql.*,php.*
+```
+
+Notes:
+
+Linupdate consider it's a major update if the first digit of the version is changing. E.g:
+
+- Current version is: 1.8.1
+- Available version is: 2.0.0
+
+---
+
+#### Restart service(s) after update (from 3.x.x only)
+
+Services must be separated by a comma. Services will be ignored if they are not installed on the system.
+
+```
+linupdate --restart-service httpd,mysql
+```
+
+---
+
+#### Change update method (from 3.x.x only)
+
+By default, linupdate will use **one_by_one** method to update packages, meaning that it will update packages one by one (using one dnf or apt command per package). Another **global** method is available to update all packages at once (using one dnf or apt command for all packages).
+
+```
+linupdate --set-update-method <one_by_one/global>
+```
+
+---
+
+#### Exit on package update error (from 3.x.x only)
+
+If set to **true** and when update method is **one_by_one**, linupdate will immediately exit if an error occurs during package update and do not update the remaining packages
+
+```
+linupdate --exit-on-package-update-error <true/false>
 ```
 
 ---
