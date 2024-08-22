@@ -92,18 +92,7 @@ linupdate --mod-enable reposerver
 ### Configure target reposerver URL
 
 <details>
-   <summary><b>Linupdate 3 (python)</b></summary>
-   <br>
-
-   Configure target reposerver URL
-
-   ```
-   linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
-   ```
-</details>
-
-<details>
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    Configure target reposerver URL and fail-level.
@@ -124,6 +113,17 @@ linupdate --mod-enable reposerver
 
 </details>
 
+<details>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
+   <br>
+
+   Configure target reposerver URL
+
+   ```
+   linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
+   ```
+</details>
+
 ---
 
 ### Register a host to a reposerver
@@ -141,7 +141,7 @@ From here, the host should become visible in the **MANAGE HOSTS** tab on Repoman
 
 <details>
 
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    ```
@@ -153,7 +153,7 @@ From here, the host should become visible in the **MANAGE HOSTS** tab on Repoman
 
 <details>
 
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    ```
@@ -173,7 +173,7 @@ You can enable reposerver agent to regulary send those informations. See <a href
 
 <details>
 
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    ```
@@ -183,7 +183,7 @@ You can enable reposerver agent to regulary send those informations. See <a href
 
 <details>
 
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    ```
@@ -199,7 +199,7 @@ It will send all packages informations and history (installed, updated, uninstal
 
 <details>
 
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    ```
@@ -210,7 +210,7 @@ It will send all packages informations and history (installed, updated, uninstal
 
 <details>
 
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    ```
@@ -226,7 +226,7 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 
 <details>
 
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    ```
@@ -236,7 +236,7 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 
 <details>
 
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    ```
@@ -251,7 +251,7 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 When enabled, linupdate will get its packages configuration (packages exclusions) from the reposerver.
 
 <details>
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    Possible values: ``yes`` / ``no`` (default: ``yes``)
@@ -262,7 +262,7 @@ When enabled, linupdate will get its packages configuration (packages exclusions
 </details>
 
 <details>
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    Possible values: ``true`` / ``false`` (default: ``true``)
@@ -279,7 +279,7 @@ When enabled, linupdate will get its packages configuration (packages exclusions
 When enabled, linupdate will get its repos configuration from the reposerver.
 
 <details>
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    Possible values: ``yes`` / ``no`` (default: ``yes``)
@@ -290,7 +290,7 @@ When enabled, linupdate will get its repos configuration from the reposerver.
 </details>
 
 <details>
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    Possible values: ``true`` / ``false`` (default: ``true``)
@@ -320,7 +320,7 @@ systemctl status linupdate
 ### Enable reposerver agent
 
 <details>
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    ```
@@ -329,7 +329,7 @@ systemctl status linupdate
 </details>
 
 <details>
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    ```
@@ -348,7 +348,7 @@ Repomanager can request the host to execute specific actions, including:
 - Requesting the host to send its packages informations.
 
 <details>
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    Possible values: ``true`` / ``false`` (default: ``true``)
@@ -365,7 +365,7 @@ Repomanager can request the host to execute specific actions, including:
 Here is a quick setup example to register a host to a reposerver, retrieve its configuration and send its informations.
 
 <details>
-   <summary><b>Linupdate 2.x.x (bash)</b></summary>
+   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
    <br>
 
    ```
@@ -399,7 +399,7 @@ Here is a quick setup example to register a host to a reposerver, retrieve its c
 </details>
 
 <details>
-   <summary><b>Linupdate 3 (python)</b></summary>
+   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
    <br>
 
    ```
