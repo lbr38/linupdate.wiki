@@ -296,8 +296,27 @@ linupdate --mod-exec <MODULE> <MODULE_COMMAND>
 
 **linupdate** agent is a **systemd service** that is running in background to execute modules commands on a regular basis.
 
-Check if the service is running
+#### Check if the service is running
 
 ```
 systemctl status linupdate
+```
+
+If any module is enabled, it will run its agent and execute its commands. E.g. when reposerver module is enabled:
+
+```
+août 22 10:28:45 host service.py[45881]: [linupdate] Hi, I'm linupdate service. I will start all enabled module agents and let them run in background. Stop me and I will stop all module agents.
+août 22 10:28:48 host service.py[45881]: [linupdate] Starting reposerver module agent
+août 22 10:28:48 host service.py[45902]: [reposerver-agent] Hi, I'm reposerver module agent
+août 22 10:28:50 host service.py[45902]: [reposerver-agent] Periodically sending informations about this host to the repomanager server
+août 22 10:28:50 host service.py[45902]:  Sending general informations to http://repomanager-dev.localhost:
+[...]
+```
+
+#### Restart the service
+
+Restarting the service will stop all enabled module agents and start them again.
+
+```
+systemctl restart linupdate
 ```
