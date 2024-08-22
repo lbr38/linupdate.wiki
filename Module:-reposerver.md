@@ -1,69 +1,88 @@
-The linupdate **reposerver** module provides a connection between linupdate and a `Repomanager <https://github.com/lbr38/repomanager>`_ server.
+The linupdate ``reposerver`` module provides a connection between linupdate and a `Repomanager <https://github.com/lbr38/repomanager>`_ server.
 
-The **Manage hosts** parameter must be enabled on Repomanager's side.
+The ``Manage hosts`` and ``Manage profiles`` parameters must be enabled on Repomanager's side.
 
-Repomanager
-===========
 
-Managing hosts
-~~~~~~~~~~~~~~
+## Repomanager preview
 
-An host executing **linupdate** can send its system and packages informations to the **Repomanager** server, especially:
+### Managing hosts
 
-- General information (Hostname, IP, Kernel, OS...)
+A host executing ``linupdate`` can send its system and packages informations to the **Repomanager** server, especially:
+
+- General informations (hostname, IP, kernel, OS...)
 - Available packages for update
 - Installed packages
 - Packages events history (installation, updates, uninstallation...)
 
-If enabled, an agent can regulary send those informations to the server.
+If enabled, an agent on the host can regulary send those informations to the reposerver.
 
 
-The **MANAME HOSTS** tab on **Repomanager** regroup all hosts that have sended their informations:
+The **MANAGE HOSTS** tab regroups all hosts that have sent their informations:
 
-.. image:: https://github.com/user-attachments/assets/56e5709d-ee10-42f7-957e-6ddca9ff667f
-   :target: https://github.com/user-attachments/assets/56e5709d-ee10-42f7-957e-6ddca9ff667f
+![alt text](https://github.com/user-attachments/assets/56e5709d-ee10-42f7-957e-6ddca9ff667f)
 
-.. image:: https://github.com/user-attachments/assets/2631816d-1b52-4464-9c73-df0fc26d59e4
-   :target: https://github.com/user-attachments/assets/2631816d-1b52-4464-9c73-df0fc26d59e4
+![alt text](https://github.com/user-attachments/assets/2631816d-1b52-4464-9c73-df0fc26d59e4)
 
 
-Managing configuration profiles
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### Managing profiles
 
-The **MANAGE PROFILES** tab on **Repomanager** provides a way to create configuration profiles for hosts executing **linupdate** and registered to **Repomanager**.
-A profile can define packages to exclude from an update, services to restart after an update and repos sources configuration for hosts using that profile. It's a convenient way to manage multiple hosts with the same configuration and limit the risks on critical packages updates.
+The **MANAGE PROFILES** tab provides a way to create configuration profiles for hosts executing ``linupdate``.
 
-Every time **linupdate** is executed, it gets its profile configuration (including repos conf and packages exclusions) from its reposerver.
+A profile can define packages to exclude from updates, services to restart after an update, and repositories the hosts will have access to. It's a convenient way to manage multiple hosts with the same configuration and limit the risks on critical packages updates.
 
-.. image:: https://github.com/user-attachments/assets/56ba2c08-7b80-4224-8188-f8f60c6b661b
-   :target: https://github.com/user-attachments/assets/56ba2c08-7b80-4224-8188-f8f60c6b661b
+Every time ``linupdate`` is executed on the host, it gets its profile configuration (including repositories and package exclusions) from its reposerver.
+
+![alt text](https://github.com/user-attachments/assets/56ba2c08-7b80-4224-8188-f8f60c6b661b)
 
 
-Enable reposerver module
-========================
+## Reposerver module
+
+#### Enable reposerver module
+
 
 ```
 linupdate --mod-enable reposerver
 ```
 
-Configure reposerver module
-===========================
+#### Configure reposerver module
 
-Configure target reposerver URL and fail-level then ask the reposerver to send its configuration.
 
-```
-linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3
-```
+<details>
 
-**Notes**:
+   <summary><b>Linupdate 3</b></summary>
+   <br>
 
-- Fail-level defines the module criticality (between 1 and 3):
+   Configure target reposerver URL
 
-    1: linupdate stops no matter the module error (disabled module, the target reposerver does not handle the same package type, minor or critical error...)
-    
-    2: linupdate stops on module critical error (continues on minor error)
-    
-    3: linupdate continues even in case of module critical error
+   ```
+   linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
+   ```
+
+
+</details>
+
+<details>
+
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+
+   Configure target reposerver URL and fail-level.
+
+   ```
+   linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3
+   ```
+
+   **Notes**:
+
+   - ``--fail-level`` defines the module criticality (between 1 and 3):
+
+      1: linupdate stops no matter the module error (disabled module, the target reposerver does not handle the same package type, minor or critical error...)
+      
+      2: linupdate stops on module critical error (continues on minor error)
+      
+      3: linupdate continues even in case of module critical error
+
+</details>
 
 
 Register a host to a Repomanager server
