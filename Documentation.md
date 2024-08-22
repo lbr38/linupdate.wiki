@@ -80,7 +80,7 @@ linupdate --check-updates
 
 ## Update packages
 
-### Perform a basic update
+#### Perform a basic update
 
 ```
 linupdate
