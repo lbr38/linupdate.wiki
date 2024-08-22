@@ -188,7 +188,7 @@ linupdate --dist-upgrade
 
 #### Perform a non-interactive update (with cron, at...)
 
-The **-y** (assume yes) parameter must be specified to avoid any confirmation prompt.
+The ``-y`` (assume yes) parameter must be specified to avoid any confirmation prompt.
 
 ```
 linupdate -y
@@ -251,7 +251,7 @@ linupdate --restart-service httpd,mysql
 
 #### Change update method (from 3.x.x only)
 
-By default, linupdate will use ``one_by_one`` method to update packages, meaning that it will update packages one by one (using one ``dnf`` or ``apt`` command **per** package). Another **global** method is available to update all packages at once (using one ``dnf`` or ``apt`` command for **all** packages).
+By default, linupdate will use ``one_by_one`` method to update packages, meaning that it will update packages one by one (using one dnf or apt command **per** package). Another ``global`` method is available to update all packages at once (using one dnf or apt command for **all** packages).
 
 ```
 linupdate --set-update-method <one_by_one/global>
