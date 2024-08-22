@@ -1,7 +1,6 @@
 The linupdate ``reposerver`` module provides a connection between linupdate and a <a href="https://github.com/lbr38/repomanager">Repomanager</a> server.
 
-The ``Manage hosts`` and ``Manage profiles`` parameters must be enabled on Repomanager's side.
-
+The ``Manage hosts`` and ``Manage profiles`` parameters must be enabled in Repomanager.
 
 ## Repomanager preview
 
@@ -34,6 +33,45 @@ The **MANAGE PROFILES** tab provides a way to create configuration profiles for 
 ![alt text](https://github.com/user-attachments/assets/56ba2c08-7b80-4224-8188-f8f60c6b661b)
 
 ---
+
+## Module parameters
+
+```
+ Available options:
+
+    Name                                                              Description
+--  ----------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------
+    --help, -h                                                        Show reposerver module help
+    
+    Configuring reposerver
+    
+    --url [URL]                                                       Specify target reposerver URL
+    --api-key [APIKEY]                                                Specify API key to authenticate to the reposerver
+    --ip [IP]                                                         Specify an alternative local IP address to use to authenticate to the reposerver (default: will use the public IP address)
+    --register                                                        Register this host to the reposerver (--api-key required)
+    --unregister                                                      Unregister this host from the reposerver
+    
+    Configuring retrieval from reposerver (using configured profile)
+    
+    --get-packages-conf-from-reposerver [true|false]                  If enabled, packages exclusions will be retrieved from the reposerver
+    --get-repos-from-reposerver [true|false]                          If enabled, repositories configuration will be retrieved from the reposerver
+    --remove-existing-repos [true|false]                              If enabled, existing repositories will be removed before adding the new ones
+    
+    Retrieving data from reposerver
+    
+    --get-profile-packages-conf                                       Get profile packages configuration from reposerver
+    --get-profile-repos                                               Get profile repositories from reposerver
+    
+    Sending data to reposerver
+    
+    --send-general-info                                               Send host's general informations (OS, version, kernel..) to the reposerver
+    --send-packages-info                                              Send this host's packages informations to the reposerver (available package updates, installed packages)
+    --send-all-info                                                   Send all of the previous informations to the reposerver
+    --agent-enable [true|false]                                       Enable reposerver module agent. This agent will regularly send informations about this host to reposerver (global informations, packages informations...)
+    --agent-listen-enable [true|false]                                Enable or disable agent listening for requests coming from the reposerver
+
+ Usage: linupdate --mod-configure reposerver [OPTIONS]
+```
 
 ## Startup
 
@@ -270,6 +308,8 @@ Make sure that linupdate service is running :
 ```
 systemctl status linupdate
 ```
+
+---
 
 ### Enable reposerver agent
 
