@@ -21,8 +21,7 @@ DEB and RPM packages are hosted on my personal repository.
 
 <details>
 
-   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
-
+   <summary><b>Install linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /> for older OS</summary>
    <br>
 
    **Installation on a Debian system:**
@@ -53,7 +52,6 @@ DEB and RPM packages are hosted on my personal repository.
    apt install linupdate
    ```
 
-
    **Installation on a Redhat/CentOS system:**
 
    1. Add linupdate repository:
@@ -77,7 +75,8 @@ DEB and RPM packages are hosted on my personal repository.
 
 <details>
 
-   <summary><b>Linupdate 3.x.x</b> (python)</summary>
+   <summary><b>Install linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
+   <br>
 
    COMING SOON
 
@@ -87,7 +86,7 @@ DEB and RPM packages are hosted on my personal repository.
 
 # Global configuration
 
-#### Print current configuration (from 3.x.x only)
+#### Print current configuration (linupdate 3.x.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 It will print the current configuration of linupdate and its enabled modules in a YAML format.
 
