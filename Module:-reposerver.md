@@ -38,7 +38,7 @@ Every time ``linupdate`` is executed on the host, it gets its profile configurat
 
 ## Reposerver module
 
-#### Enable reposerver module
+### Enable reposerver module
 
 ```
 linupdate --mod-enable reposerver
@@ -46,7 +46,7 @@ linupdate --mod-enable reposerver
 
 ---
 
-#### Configure target reposerver URL
+### Configure target reposerver URL
 
 <details>
    <summary><b>Linupdate 3</b></summary>
@@ -83,63 +83,135 @@ linupdate --mod-enable reposerver
 
 ---
 
-#### Register a host to a Repomanager server
+### Register a host to a reposerver
 
-- Reposerver module must be enabled. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module">Enable reposerver module</a>
-- Target reposerver URL must be configured. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-reposerver-module">Configure reposerver module</a>
+- ``reposerver`` module must be enabled. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module">Enable reposerver module</a>
+- Target reposerver URL must be configured. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-target-reposerver-url">Configure target reposerver URL</a>
 
-Register host to Repomanager to retrieve an authentication id+token (you'll need an API key from a Repomanager user):
+You can then register the host to the reposerver and retrieve an authentication id + token (you'll need an API key from a Repomanager user):
 
 ```
 linupdate --mod-configure reposerver --api-key <API-KEY> --register
 ```
 
-From here, the host should become visible from the **MANAGE HOSTS** tab on the Repomanager's web interface.
+From here, the host should become visible in the **MANAGE HOSTS** tab on Repomanager. Send informations to the reposerver:
 
-Send informations to the server:
+<details>
 
-```
-linupdate --mod-configure reposerver --send-general-status    # send host's global informations 
-linupdate --mod-configure reposerver --send-full-status       # send host's packages inventory and events history
-```
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+
+   ```
+   linupdate --mod-configure reposerver --send-general-status    # send host's general informations 
+   linupdate --mod-configure reposerver --send-packages-status   # send host's packages informations (available updates, installed...)
+   linupdate --mod-configure reposerver --send-full-history      # send host's packages history
+   ```
+</details>
+
+<details>
+
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+
+   ```
+   linupdate --mod-configure reposerver --send-general-info    # send host's general informations 
+   linupdate --mod-configure reposerver --send-packages-info   # send host's packages informations
+   ```
+</details>
+
 
 You can enable reposerver agent to regulary send those informations. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent">Enable reposerver agent</a>
 
 
-Unregister a host from a Repomanager server
-===========================================
+---
+
+### Unregister a host from reposerver
 
 ```
 linupdate --mod-configure reposerver --unregister
 ```
 
+---
 
-Send global informations to the reposerver
-==========================================
+### Send host's general informations to the reposerver
 
-```
-linupdate --mod-configure reposerver --send-general-status
-```
+<details>
+
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+
+   ```
+   linupdate --mod-configure reposerver --send-general-status
+   ```
+</details>
+
+<details>
+
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+
+   ```
+   linupdate --mod-configure reposerver --send-general-info
+   ```
+</details>
+
+---
+
+### Send hosts's packages informations to the reposerver
+
+It will send all packages informations and history (installed, updated, uninstalled...)
+
+<details>
+
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+
+   ```
+   linupdate --mod-configure reposerver --send-packages-status
+   linupdate --mod-configure reposerver --send-full-history
+   ```
+</details>
+
+<details>
+
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+
+   ```
+   linupdate --mod-configure reposerver --send-packages-info
+   ```
+</details>
 
 
-Send packages informations to the reposerver
-============================================
-
-It will send all host's packages informations and history (installed, updated, uninstalled...)
-
-```
-linupdate --mod-configure reposerver --send-full-history
-```
-
-
-Send all informations to the reposerver
-=======================================
+### Send all informations to the reposerver
 
 Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-global-informations-to-the-reposerver">Send global informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
 
-```
-linupdate --mod-configure reposerver --send-full-status
-```
+<details>
+
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+   ```
+   linupdate --mod-configure reposerver --send-full-status
+   ```
+</details>
+
+<details>
+
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+   ```
+   linupdate --mod-configure reposerver --send-all-info
+   ```
+</details>
+
+
+
+
+
+
+
+
 
 
 Enable retrieving packages configuration from the reposerver
