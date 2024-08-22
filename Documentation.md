@@ -233,7 +233,7 @@ linupdate --ignore-exclude
 
 ---
 
-#### Exclude package(s) from updating
+#### Exclude package(s) from update
 
 - Packages must be separated by a comma.
 - You can use .* regex to match all packages name starting with specified pattern.
@@ -244,7 +244,7 @@ linupdate --exclude httpd,mysql.*,php.*
 
 ---
 
-#### Exclude package(s) from updating on major release update
+#### Exclude package(s) from update (on major release update)
 
 This will exclude package(s) from being updated only if the available release version update is a major version.
 
