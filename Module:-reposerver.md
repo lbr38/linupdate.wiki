@@ -34,21 +34,21 @@ Every time ``linupdate`` is executed on the host, it gets its profile configurat
 
 ![alt text](https://github.com/user-attachments/assets/56ba2c08-7b80-4224-8188-f8f60c6b661b)
 
+---
 
 ## Reposerver module
 
 #### Enable reposerver module
 
-
 ```
 linupdate --mod-enable reposerver
 ```
 
-#### Configure reposerver module
+---
 
+#### Configure target reposerver URL
 
 <details>
-
    <summary><b>Linupdate 3</b></summary>
    <br>
 
@@ -57,12 +57,9 @@ linupdate --mod-enable reposerver
    ```
    linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
    ```
-
-
 </details>
 
 <details>
-
    <summary><b>Linupdate 2.x.x</b> (bash)</summary>
    <br>
 
@@ -84,12 +81,12 @@ linupdate --mod-enable reposerver
 
 </details>
 
+---
 
-Register a host to a Repomanager server
-=======================================
+#### Register a host to a Repomanager server
 
 - Reposerver module must be enabled. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module">Enable reposerver module</a>
-- Target reposerver must be configured. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-reposerver-module">Configure reposerver module</a>
+- Target reposerver URL must be configured. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-reposerver-module">Configure reposerver module</a>
 
 Register host to Repomanager to retrieve an authentication id+token (you'll need an API key from a Repomanager user):
 
