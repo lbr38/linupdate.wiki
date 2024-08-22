@@ -1,4 +1,4 @@
-The linupdate ``reposerver`` module provides a connection between linupdate and a `Repomanager <https://github.com/lbr38/repomanager>`_ server.
+The linupdate ``reposerver`` module provides a connection between linupdate and a <a href="https://github.com/lbr38/repomanager">Repomanager</a> server.
 
 The ``Manage hosts`` and ``Manage profiles`` parameters must be enabled on Repomanager's side.
 
@@ -88,8 +88,8 @@ linupdate --mod-enable reposerver
 Register a host to a Repomanager server
 =======================================
 
-- Reposerver module must be enabled. See `Enable reposerver module <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module>`_ 
-- Target reposerver must be configured. See `Configure reposerver module <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-reposerver-module>`_
+- Reposerver module must be enabled. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module">Enable reposerver module</a>
+- Target reposerver must be configured. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-reposerver-module">Configure reposerver module</a>
 
 Register host to Repomanager to retrieve an authentication id+token (you'll need an API key from a Repomanager user):
 
@@ -106,7 +106,7 @@ linupdate --mod-configure reposerver --send-general-status    # send host's glob
 linupdate --mod-configure reposerver --send-full-status       # send host's packages inventory and events history
 ```
 
-You can enable reposerver agent to regulary send those informations. See `Enable reposerver agent <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent>`_
+You can enable reposerver agent to regulary send those informations. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent">Enable reposerver agent</a>
 
 
 Unregister a host from a Repomanager server
@@ -138,7 +138,7 @@ linupdate --mod-configure reposerver --send-full-history
 Send all informations to the reposerver
 =======================================
 
-Same as `Send global informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-global-informations-to-the-reposerver>`_ and `Send packages informations to the reposerver <https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver>`_
+Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-global-informations-to-the-reposerver">Send global informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
 
 ```
 linupdate --mod-configure reposerver --send-full-status
@@ -181,7 +181,7 @@ When enabled, the reposerver module agent will regulary send informations to the
 linupdate --mod-configure reposerver --enable-agent
 ```
 
-Be sure that linupdate main agent is running (either you can check how to deploy it `here <https://github.com/lbr38/linupdate/wiki/Documentation#agent>`_):
+Be sure that linupdate main agent is running (either you can check how to deploy it <a href="https://github.com/lbr38/linupdate/wiki/Documentation#agent">here</a>):
 
 ```
 systemctl status linupdate
