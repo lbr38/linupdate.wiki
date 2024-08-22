@@ -133,7 +133,7 @@ linupdate --mod-configure reposerver --unregister
 
 ---
 
-### Send host's general informations to the reposerver
+### Send general informations to the reposerver
 
 <details>
 
@@ -157,7 +157,7 @@ linupdate --mod-configure reposerver --unregister
 
 ---
 
-### Send hosts's packages informations to the reposerver
+### Send packages informations to the reposerver
 
 It will send all packages informations and history (installed, updated, uninstalled...)
 
@@ -182,15 +182,17 @@ It will send all packages informations and history (installed, updated, uninstal
    ```
 </details>
 
+---
 
 ### Send all informations to the reposerver
 
-Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-global-informations-to-the-reposerver">Send global informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
+Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-hosts-general-informations-to-the-reposerver">Send general informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-hostss-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
 
 <details>
 
    <summary><b>Linupdate 2.x.x</b> (bash)</summary>
    <br>
+
    ```
    linupdate --mod-configure reposerver --send-full-status
    ```
@@ -200,6 +202,7 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 
    <summary><b>Linupdate 3</b></summary>
    <br>
+
    ```
    linupdate --mod-configure reposerver --send-all-info
    ```
