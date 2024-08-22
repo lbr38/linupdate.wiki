@@ -298,7 +298,7 @@ systemctl status linupdate
 
 ---
 
-### Enable / disable requests from reposerver (from 3.x.x only)
+### Enable / disable requests from reposerver (from 3.x.x only)
 
 Repomanager can request the host to execute specific actions, including:
 
