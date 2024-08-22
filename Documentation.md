@@ -86,14 +86,13 @@ linupdate --check-updates
 linupdate
 ```
 
-### Perform update with dist-upgrade (Debian)
+#### Perform update with dist-upgrade (Debian)
 
 ```
 linupdate --dist-upgrade
 ```
 
-
-### Perform a non-interactive update (with cron, at...)
+#### Perform a non-interactive update (with cron, at...)
 
 The **-y** (assume yes) parameter must be specified to avoid any confirmation prompt.
 
@@ -105,15 +104,13 @@ linupdate -y
 
 By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
 
-
-### Perform an update and ignore all packages exclusions
+#### Perform an update and ignore all packages exclusions
 
 ```
 linupdate --ignore-exclude
 ```
 
-
-### Exclude package(s) from updating
+#### Exclude package(s) from updating
 
 - Packages must be separated by a comma.
 - You can use .* regex to match all packages name starting with specified pattern.
@@ -122,8 +119,7 @@ linupdate --ignore-exclude
 linupdate --exclude httpd,mysql.*,php.*
 ```
 
-
-### Exclude package(s) from updating on major release update
+#### Exclude package(s) from updating on major release update
 
 This will exclude package(s) from being updated only if the available release version update is a major version.
 
