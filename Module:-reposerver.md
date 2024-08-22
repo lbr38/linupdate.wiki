@@ -209,7 +209,7 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 
 ---
 
-### Enable/disable retrieving packages configuration from the reposerver
+### Enable / disable retrieving packages configuration from the reposerver
 
 When enabled, linupdate will get its packages configuration (packages exclusions) from the reposerver.
 
@@ -237,7 +237,7 @@ When enabled, linupdate will get its packages configuration (packages exclusions
 
 ---
 
-### Enable/disable retrieving repos configuration from the reposerver
+### Enable / disable retrieving repos configuration from the reposerver
 
 When enabled, linupdate will get its repos configuration from the reposerver.
 
