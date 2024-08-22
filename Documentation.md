@@ -142,50 +142,10 @@ Multiple recipients can be specified by separating them with a comma.
 linupdate --mail-recipient <EMAIL>
 ```
 
-## Modules
-
-#### List available modules
-
-```
-linupdate --mod-list
-```
-
----
-
-#### Enable a module
-
-```
-linupdate --mod-enable <MODULE>
-```
-
----
-
-#### Disable a module
-
-```
-linupdate --mod-disable <MODULE>
-```
-
----
-
-#### Print module's commands
-
-```
-linupdate --mod-exec <MODULE> --help
-```
-
----
-
-#### Execute module's command
-
-```
-linupdate --mod-exec <MODULE> <MODULE_COMMAND>
-```
-
 ---
 
 
-# Usage
+# Update options and usage
 
 ## Check for available package updates
 
@@ -290,6 +250,48 @@ If set to **true** and when update method is **one_by_one**, linupdate will imme
 
 ```
 linupdate --exit-on-package-update-error <true/false>
+```
+
+---
+
+# Modules
+
+#### List available modules
+
+```
+linupdate --mod-list
+```
+
+---
+
+#### Enable a module
+
+```
+linupdate --mod-enable <MODULE>
+```
+
+---
+
+#### Disable a module
+
+```
+linupdate --mod-disable <MODULE>
+```
+
+---
+
+#### Print module's commands
+
+```
+linupdate --mod-exec <MODULE> --help
+```
+
+---
+
+#### Execute module's command
+
+```
+linupdate --mod-exec <MODULE> <MODULE_COMMAND>
 ```
 
 ---
