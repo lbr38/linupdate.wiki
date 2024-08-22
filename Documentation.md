@@ -291,7 +291,7 @@ linupdate --mod-exec <MODULE> --help
 #### Execute module's command
 
 ```
-linupdate --mod-exec <MODULE> <MODULE_COMMAND>
+linupdate --mod-exec <MODULE> <MODULE_PARAM>
 ```
 
 ---
