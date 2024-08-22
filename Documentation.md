@@ -23,6 +23,7 @@ DEB and RPM packages are hosted on my personal repository.
 
    <summary><b>Linupdate 2.x.x</b> (bash)</summary>
 
+   <br>
 
    **Installation on a Debian system:**
 
