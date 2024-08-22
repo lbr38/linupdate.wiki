@@ -93,7 +93,7 @@ You can then register the host to the reposerver and retrieve an authentication 
 linupdate --mod-configure reposerver --api-key <API-KEY> --register
 ```
 
-From here, the host should become visible in the **MANAGE HOSTS** tab on Repomanager. Send informations to the reposerver:
+From here, the host should become visible in the **MANAGE HOSTS** tab on Repomanager. You can now send host's informations to the reposerver:
 
 <details>
 
@@ -101,9 +101,9 @@ From here, the host should become visible in the **MANAGE HOSTS** tab on Repoman
    <br>
 
    ```
-   linupdate --mod-configure reposerver --send-general-status    # send host's general informations 
-   linupdate --mod-configure reposerver --send-packages-status   # send host's packages informations (available updates, installed...)
-   linupdate --mod-configure reposerver --send-full-history      # send host's packages history
+   linupdate --mod-configure reposerver --send-general-status    # send general informations 
+   linupdate --mod-configure reposerver --send-packages-status   # send packages informations (available updates, installed...)
+   linupdate --mod-configure reposerver --send-full-history      # send packages history
    ```
 </details>
 
@@ -113,8 +113,8 @@ From here, the host should become visible in the **MANAGE HOSTS** tab on Repoman
    <br>
 
    ```
-   linupdate --mod-configure reposerver --send-general-info    # send host's general informations 
-   linupdate --mod-configure reposerver --send-packages-info   # send host's packages informations
+   linupdate --mod-configure reposerver --send-general-info    # send general informations 
+   linupdate --mod-configure reposerver --send-packages-info   # send packages informations
    ```
 </details>
 
@@ -265,63 +265,49 @@ When enabled, linupdate will get its repos configuration from the reposerver.
 
 ---
 
+### Enable reposerver agent
 
+When enabled, the reposerver agent will regulary send informations to **Repomanager**, including:
 
+- Host's general informations (OS, version, kernel..)
+- Host's packages informations (installed, available...) and history (installation, update, uninstallation...)
 
+<details>
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
 
+   ```
+   linupdate --mod-configure reposerver --enable-agent
+   ```
+</details>
 
+<details>
+   <summary><b>Linupdate 3</b></summary>
+   <br>
 
+   ```
+   linupdate --mod-configure reposerver --agent-enable
+   ```
+</details>
 
-Enable reposerver agent
-=======================
-
-When enabled, the reposerver module agent will regulary send informations to the Repomanager server, including:
-
-- Host's global informations (OS, version, kernel..)
-- Host's packages informations (installed, available...) and events history (installation, update, uninstallation...)
-
-```
-linupdate --mod-configure reposerver --enable-agent
-```
-
-Be sure that linupdate main agent is running (either you can check how to deploy it <a href="https://github.com/lbr38/linupdate/wiki/Documentation#agent">here</a>):
+Be sure that linupdate service is running :
 
 ```
 systemctl status linupdate
 ```
 
+---
 
-Enable watching request from the reposerver
-===========================================
+### Enable / disable requests from reposerver (from 3.x.x only)
 
-The Repomanager server can send requests to the host executing linupdate with the reposerver module and agent enabled. Including:
+Repomanager can request the host to execute specific actions, including:
 
 - Requesting the host to update its packages.
-- Requesting the host to send its global informations.
+- Requesting the host to send its general informations.
 - Requesting the host to send its packages informations.
 
-```
-linupdate --mod-configure reposerver --agent-watch-enable
-```
-
-**Notes**:
-
-- No firewall configuration is required on the host as the Repomanager server uses a specific ping message to ask the host to execute the required action.
-
-
-Disable watching request from the reposerver
-============================================
+Possible values: ``true`` / ``false`` (default: ``true``)
 
 ```
-linupdate --mod-configure reposerver --agent-watch-disable
-```
-
-
-Watching request incoming from the reposerver on a specific interface
-=====================================================================
-
-E.g: watch Repomanager requests incoming from the eth2 interface.
-
-```
-linupdate --mod-configure reposerver --agent-watch-int eth2
+linupdate --mod-configure reposerver --agent-listen-enable true
 ```
