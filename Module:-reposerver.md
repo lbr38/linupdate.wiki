@@ -186,7 +186,7 @@ It will send all packages informations and history (installed, updated, uninstal
 
 ### Send all informations to the reposerver
 
-Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-hosts-general-informations-to-the-reposerver">Send general informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-hostss-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
+Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-general-informations-to-the-reposerver">Send general informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
 
 <details>
 
@@ -208,37 +208,69 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
    ```
 </details>
 
+---
+
+### Enable/disable retrieving packages configuration from the reposerver
+
+When enabled, linupdate will get its packages configuration (packages exclusions) from the reposerver.
+
+<details>
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+
+   Possible values: ``yes`` / ``no`` (default: ``yes``)
+
+   ```
+   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
+   ```
+</details>
+
+<details>
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+
+   Possible values: ``true`` / ``false`` (default: ``true``)
+
+   ```
+   linupdate --mod-configure reposerver --get-profile-packages-conf true
+   ```
+</details>
+
+---
+
+### Enable/disable retrieving repos configuration from the reposerver
+
+When enabled, linupdate will get its repos configuration from the reposerver.
+
+<details>
+   <summary><b>Linupdate 2.x.x</b> (bash)</summary>
+   <br>
+
+   Possible values: ``yes`` / ``no`` (default: ``yes``)
+
+   ```
+   linupdate --mod-configure reposerver --get-repos-from-reposerver yes
+   ```
+</details>
+
+<details>
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+
+   Possible values: ``true`` / ``false`` (default: ``true``)
+
+   ```
+   linupdate --mod-configure reposerver --get-profile-repos true
+   ```
+</details>
+
+---
 
 
 
 
 
 
-
-
-
-Enable retrieving packages configuration from the reposerver
-============================================================
-
-When enabled, linupdate will get its packages configuration (packages exclusions) from the Repomanager server.
-
-Possible values: yes, no (default: yes)
-
-```
-linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
-```
-
-
-Enable retrieving repos configuration from the reposerver
-=========================================================
-
-When enabled, linupdate will get its repos configuration from the Repomanager server.
-
-Possible values: yes, no (default: yes)
-
-```
-linupdate --mod-configure reposerver --get-repos-from-reposerver yes
-```
 
 
 Enable reposerver agent
