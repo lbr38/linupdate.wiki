@@ -268,7 +268,7 @@ When enabled, linupdate will get its packages configuration (packages exclusions
    Possible values: ``true`` / ``false`` (default: ``true``)
 
    ```
-   linupdate --mod-configure reposerver --get-profile-packages-conf true
+   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
    ```
 </details>
 
@@ -296,7 +296,7 @@ When enabled, linupdate will get its repos configuration from the reposerver.
    Possible values: ``true`` / ``false`` (default: ``true``)
 
    ```
-   linupdate --mod-configure reposerver --get-profile-repos true
+   linupdate --mod-configure reposerver --get-repos-from-reposerver true
    ```
 </details>
 
@@ -355,5 +355,47 @@ Repomanager can request the host to execute specific actions, including:
 
    ```
    linupdate --mod-configure reposerver --agent-listen-enable true
+   ```
+</details>
+
+---
+
+## Quick setup example
+
+Here is a quick setup example to register a host to a reposerver, retrieve its configuration and send its informations.
+
+<details>
+   <summary><b>Linupdate 3</b></summary>
+   <br>
+
+   ```
+   # First set linupdate profile and environment to match a Repomanager profile and environment
+   linupdate --profile app-server
+   linupdate --env prod
+
+   # Enable reposerver module
+   linupdate --mod-enable reposerver
+
+   # Configure target reposerver URL
+   linupdate --mod-configure reposerver --url https://reposerver.localhost
+
+   # Register the host to the reposerver (the host should be visible in Repomanager after that)
+   linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
+
+   # Send all informations to the reposerver
+   linupdate --mod-configure reposerver --send-all-info
+
+   # Enable reposerver agent
+   linupdate --mod-configure reposerver --agent-enable
+
+   # Make sure to retrieve packages configuration and repositories from the reposerver
+   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
+   linupdate --mod-configure reposerver --get-repos-from-reposerver true
+
+   # But make sure to keep existing repositories when retrieving those from the reposerver
+   linupdate --mod-configure reposerver --remove-existing-repos false
+
+   # Perform update
+   linupdate
    ```
 </details>
