@@ -92,7 +92,7 @@ linupdate --mod-enable reposerver
 ### Configure target reposerver URL
 
 <details>
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    Configure target reposerver URL
@@ -153,7 +153,7 @@ From here, the host should become visible in the **MANAGE HOSTS** tab on Repoman
 
 <details>
 
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    ```
@@ -183,7 +183,7 @@ You can enable reposerver agent to regulary send those informations. See <a href
 
 <details>
 
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    ```
@@ -210,7 +210,7 @@ It will send all packages informations and history (installed, updated, uninstal
 
 <details>
 
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    ```
@@ -236,7 +236,7 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 
 <details>
 
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    ```
@@ -262,7 +262,7 @@ When enabled, linupdate will get its packages configuration (packages exclusions
 </details>
 
 <details>
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    Possible values: ``true`` / ``false`` (default: ``true``)
@@ -290,7 +290,7 @@ When enabled, linupdate will get its repos configuration from the reposerver.
 </details>
 
 <details>
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    Possible values: ``true`` / ``false`` (default: ``true``)
@@ -329,7 +329,7 @@ systemctl status linupdate
 </details>
 
 <details>
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    ```
@@ -348,7 +348,7 @@ Repomanager can request the host to execute specific actions, including:
 - Requesting the host to send its packages informations.
 
 <details>
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    Possible values: ``true`` / ``false`` (default: ``true``)
@@ -365,7 +365,41 @@ Repomanager can request the host to execute specific actions, including:
 Here is a quick setup example to register a host to a reposerver, retrieve its configuration and send its informations.
 
 <details>
-   <summary><b>Linupdate 3</b></summary>
+   <summary><b>Linupdate 2.x.x (bash)</b></summary>
+   <br>
+
+   ```
+   # First set linupdate profile and environment to match a Repomanager profile and environment
+   linupdate --profile app-server
+   linupdate --env prod
+
+   # Enable reposerver module
+   linupdate --mod-enable reposerver
+
+   # Configure target reposerver URL
+   linupdate --mod-configure reposerver --url https://reposerver.localhost --fail-level 3
+
+   # Register the host to the reposerver (the host should be visible in Repomanager after that)
+   linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
+
+   # Send all informations to the reposerver
+   linupdate --mod-configure reposerver --send-full-status
+
+   # Enable reposerver agent and restart linupdate service to apply changes
+   linupdate --mod-configure reposerver --enable-agent
+   systemctl restart linupdate
+
+   # Make sure to retrieve packages configuration and repositories from the reposerver
+   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
+   linupdate --mod-configure reposerver --get-repos-from-reposerver yes
+
+   # Perform packages update
+   linupdate
+   ```
+</details>
+
+<details>
+   <summary><b>Linupdate 3 (python)</b></summary>
    <br>
 
    ```
@@ -388,14 +422,14 @@ Here is a quick setup example to register a host to a reposerver, retrieve its c
    # Enable reposerver agent
    linupdate --mod-configure reposerver --agent-enable
 
-   # Make sure to retrieve packages configuration and repositories from the reposerver
+   # Make sure to retrieve packages configuration and repositories from the reposerver (default: true)
    linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
    linupdate --mod-configure reposerver --get-repos-from-reposerver true
 
-   # But make sure to keep existing repositories when retrieving those from the reposerver
+   # But make sure to keep existing repositories when retrieving those from the reposerver (default: true)
    linupdate --mod-configure reposerver --remove-existing-repos false
 
-   # Perform update
+   # Perform packages update
    linupdate
    ```
 </details>
