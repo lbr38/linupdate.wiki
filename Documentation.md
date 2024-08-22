@@ -100,7 +100,7 @@ The **-y** (assume yes) parameter must be specified to avoid any confirmation pr
 linupdate -y
 ```
 
-**Notes:**
+Notes:
 
 By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
 
@@ -130,7 +130,7 @@ This will exclude package(s) from being updated only if the available release ve
 linupdate --exclude-major httpd,mysql.*,php.*
 ```
 
-**Notes**:
+Notes:
 
 Linupdate consider it's a major update if the first digit of the version is changing. E.g:
 
@@ -172,44 +172,41 @@ linupdate --env <ENV>
 
 ## Modules
 
-### List available modules
+#### List available modules
 
 ```
 linupdate --mod-list
 ```
 
-
-### Enable a module
+#### Enable a module
 
 ```
 linupdate --mod-enable <MODULE>
 ```
 
-
-### Disable a module
+#### Disable a module
 
 ```
 linupdate --mod-disable <MODULE>
 ```
 
-
-### Print module's commands
+#### Print module's commands
 
 ```
 linupdate --mod-exec <MODULE> --help
 ```
 
-
-### Execute module's command
+#### Execute module's command
 
 ```
 linupdate --mod-exec <MODULE> <MODULE_COMMAND>
 ```
 
+---
 
 # Agent
 
-**linupdate** agent is a **systemd service** that is running in background to execute actions on a regular basis.
+**linupdate** agent is a **systemd service** that is running in background to execute modules commands on a regular basis.
 
 Check if the service is running
 
