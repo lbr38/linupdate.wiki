@@ -36,6 +36,12 @@ The **MANAGE PROFILES** tab provides a way to create configuration profiles for 
 
 ## Module parameters
 
+Those are all the available parameters for the ``reposerver`` module:
+
+```
+linupdate --mod-configure reposerver --help
+```
+
 ```
  Available options:
 
