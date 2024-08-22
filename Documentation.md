@@ -1,6 +1,20 @@
 
 # Installation
 
+### Requirements
+
+**linupdate 3** is regulary tested and should run fine on following systems with python3 installed:
+
+- Debian 11, 12 and derivatives (Ubuntu, Mint, ...)
+- CentOS 8, 9 and derivatives (Rocky, Alma, ...)
+
+Older OS can still run **linupdate 2.x.x** (bash version) but will not be supported anymore:
+
+- Debian 10
+- CentOS 7
+
+### Package installation
+
 Login as **root** or use **sudo** to proceed installation.
 
 DEB and RPM packages are hosted on my personal repository.
