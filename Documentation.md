@@ -86,7 +86,7 @@ DEB and RPM packages are hosted on my personal repository.
 
 # Global configuration
 
-#### Print current configuration (linupdate 3.x.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
+#### Print current configuration (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 It will print the current configuration of linupdate and its enabled modules in a YAML format.
 
@@ -130,7 +130,7 @@ linupdate --env <ENV>
 
 ---
 
-#### Enable or disable mail report (from 3.x.x only)
+#### Enable or disable mail report (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 Mail report is send on every update performed by linupdate. You may have a local mail server running on your system to send mail (e.g. ``postfix``).
 
@@ -140,7 +140,7 @@ linupdate --mail-enable <true/false>
 
 ---
 
-#### Get current mail recipient(s) (from 3.x.x only)
+#### Get current mail recipient(s) (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 ```
 linupdate --get-mail-recipient
@@ -148,7 +148,7 @@ linupdate --get-mail-recipient
 
 ---
 
-#### Set mail recipient(s) (from 3.x.x only)
+#### Set mail recipient(s) (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 Multiple recipients can be specified by separating them with a comma.
 
@@ -238,7 +238,7 @@ Linupdate consider it's a major update if the first digit of the version is chan
 
 ---
 
-#### Restart service(s) after update (from 3.x.x only)
+#### Restart service(s) after update (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 Services must be separated by a comma. Services will be ignored if they are not installed on the system.
 
@@ -248,7 +248,7 @@ linupdate --restart-service httpd,mysql
 
 ---
 
-#### Change update method (from 3.x.x only)
+#### Change update method (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 By default, linupdate will use ``one_by_one`` method to update packages, meaning that it will update packages one by one (using one dnf or apt command **per** package). Another ``global`` method is available to update all packages at once (using one dnf or apt command for **all** packages).
 
@@ -258,7 +258,7 @@ linupdate --set-update-method <one_by_one/global>
 
 ---
 
-#### Exit on package update error (from 3.x.x only)
+#### Exit on package update error (linupdate 3.x <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /> only)
 
 If set to ``true`` and when update method is ``one_by_one``, linupdate will immediately exit if an error occurs during package update and do not update the remaining packages
 
