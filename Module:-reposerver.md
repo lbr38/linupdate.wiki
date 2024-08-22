@@ -298,7 +298,7 @@ systemctl status linupdate
 
 ---
 
-### Enable / disable requests from reposerver (from 3.x.x only)
+### Enable / disable requests from reposerver
 
 Repomanager can request the host to execute specific actions, including:
 
@@ -306,8 +306,13 @@ Repomanager can request the host to execute specific actions, including:
 - Requesting the host to send its general informations.
 - Requesting the host to send its packages informations.
 
-Possible values: ``true`` / ``false`` (default: ``true``)
+<details>
+   <summary><b>Linupdate 3</b></summary>
+   <br>
 
-```
-linupdate --mod-configure reposerver --agent-listen-enable true
-```
+   Possible values: ``true`` / ``false`` (default: ``true``)
+
+   ```
+   linupdate --mod-configure reposerver --agent-listen-enable true
+   ```
+</details>
