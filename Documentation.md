@@ -3,19 +3,19 @@
 
 ### Requirements
 
-**linupdate 3** is regulary tested and should run fine on following systems with python3 installed:
+**linupdate** ``3`` is regulary tested and should run fine on following systems with python3 installed:
 
 - Debian 11, 12 and derivatives (Ubuntu, Mint, ...)
 - CentOS 8, 9 and derivatives (Rocky, Alma, ...)
 
-Older OS can still run **linupdate 2.x.x** (bash version) but will not be supported anymore:
+Older OS can still run **linupdate** ``2.x.x`` (bash version) but will not be supported anymore:
 
 - Debian 10
 - CentOS 7
 
 ### Package installation
 
-Login as **root** or use **sudo** to proceed installation.
+Login as ``root`` or use ``sudo`` to proceed installation.
 
 DEB and RPM packages are hosted on my personal repository.
 
@@ -97,7 +97,7 @@ linupdate --show-conf
 
 ### Profile and environment
 
-On a basic usage of linupdate, profile and environment are useless, but some modules (e.g. reposerver) can use profile and environment to provide different configurations.
+On a basic usage of linupdate, profile and environment are useless, but some modules (e.g. ``reposerver``) can use profile and environment to provide different configurations.
 
 #### Get current profile
 
@@ -133,7 +133,7 @@ linupdate --env <ENV>
 
 #### Enable or disable mail report (from 3.x.x only)
 
-Mail report is send on every update performed by linupdate. You may have a local mail server running on your system to send mail (e.g. postfix).
+Mail report is send on every update performed by linupdate. You may have a local mail server running on your system to send mail (e.g. ``postfix``).
 
 ```
 linupdate --mail-enable <true/false>
@@ -196,7 +196,7 @@ linupdate -y
 
 Notes:
 
-By default, the update will keep current packages configuration files (Dpkg::Options::=--force-confdef & Dpkg::Options::=--force-confold)
+By default, the update will keep current packages configuration files (``Dpkg::Options::=--force-confdef`` & ``Dpkg::Options::=--force-confold``)
 
 ---
 
@@ -211,7 +211,7 @@ linupdate --ignore-exclude
 #### Exclude package(s) from update
 
 - Packages must be separated by a comma.
-- You can use .* regex to match all packages name starting with specified pattern.
+- You can use ``.*`` regex to match all packages name starting with specified pattern.
 
 ```
 linupdate --exclude httpd,mysql.*,php.*
@@ -224,7 +224,7 @@ linupdate --exclude httpd,mysql.*,php.*
 This will exclude package(s) from being updated only if the available release version update is a major version.
 
 - Packages must be separated by a comma.
-- You can use .* regex to match all packages name starting with specified pattern.
+- You can use ``.*`` regex to match all packages name starting with specified pattern.
 
 ```
 linupdate --exclude-major httpd,mysql.*,php.*
@@ -232,10 +232,10 @@ linupdate --exclude-major httpd,mysql.*,php.*
 
 Notes:
 
-Linupdate consider it's a major update if the first digit of the version is changing. E.g:
+Linupdate consider it's a major update if the first digit of the version is changing. e.g:
 
-- Current version is: 1.8.1
-- Available version is: 2.0.0
+- Current version is: ``1.8.1``
+- Available version is: ``2.0.0``
 
 ---
 
@@ -251,7 +251,7 @@ linupdate --restart-service httpd,mysql
 
 #### Change update method (from 3.x.x only)
 
-By default, linupdate will use **one_by_one** method to update packages, meaning that it will update packages one by one (using one dnf or apt command per package). Another **global** method is available to update all packages at once (using one dnf or apt command for all packages).
+By default, linupdate will use ``one_by_one`` method to update packages, meaning that it will update packages one by one (using one ``dnf`` or ``apt`` command **per** package). Another **global** method is available to update all packages at once (using one ``dnf`` or ``apt`` command for **all** packages).
 
 ```
 linupdate --set-update-method <one_by_one/global>
@@ -261,7 +261,7 @@ linupdate --set-update-method <one_by_one/global>
 
 #### Exit on package update error (from 3.x.x only)
 
-If set to **true** and when update method is **one_by_one**, linupdate will immediately exit if an error occurs during package update and do not update the remaining packages
+If set to ``true`` and when update method is ``one_by_one``, linupdate will immediately exit if an error occurs during package update and do not update the remaining packages
 
 ```
 linupdate --exit-on-package-update-error <true/false>
@@ -313,7 +313,7 @@ linupdate --mod-exec <MODULE> <MODULE_PARAM>
 
 # Agent
 
-**linupdate** agent is a **systemd service** that is running in background to execute modules commands on a regular basis.
+linupdate agent is a ``systemd`` service that is running in background to execute modules commands on a regular basis.
 
 #### Check if the service is running
 
@@ -321,7 +321,7 @@ linupdate --mod-exec <MODULE> <MODULE_PARAM>
 systemctl status linupdate
 ```
 
-If any module is enabled, it will run its agent and execute its commands. E.g. when reposerver module is enabled:
+If any module is enabled, it will run its agent and execute its commands. E.g. when ``reposerver`` module is enabled:
 
 ```
 août 22 10:28:45 host service.py[45881]: [linupdate] Hi, I'm linupdate service. I will start all enabled module agents and let them run in background. Stop me and I will stop all module agents.
