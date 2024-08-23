@@ -1,7 +1,7 @@
 
 # Installation
 
-### Requirements
+## Requirements
 
 **linupdate** ``3`` is regulary tested and should run fine on following systems (**python3** required):
 
@@ -13,7 +13,7 @@ Older OS can still run **linupdate** ``2.x.x`` (bash version) but will not be su
 - **Debian 10**
 - **CentOS 7**
 
-### Package installation
+## Package installation
 
 Login as ``root`` or use ``sudo`` to proceed installation.
 
