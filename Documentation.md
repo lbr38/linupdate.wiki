@@ -130,11 +130,14 @@ DEB and RPM packages are hosted on my personal repository.
 
    2. Add linupdate repository:
 
-   Debian 10 (Buster)
+   <details>
+      <summary><b>Debian 10 (Buster)</b></summary>
+      <br>
 
    ```
    echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
    ```
+   </details>
 
    3. Install:
 
@@ -146,7 +149,9 @@ DEB and RPM packages are hosted on my personal repository.
 
    1. Add linupdate repository:
 
-   RHEL 7 and derivatives
+   <details>
+      <summary><b>RHEL 7 and derivatives</b></summary>
+      <br>
 
    ```
    echo -e "[linupdate]
@@ -156,6 +161,7 @@ DEB and RPM packages are hosted on my personal repository.
    gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
    ```
+   </details>
 
    2. Install:
 
