@@ -22,20 +22,19 @@ DEB and RPM packages are hosted on my personal repository.
 <details>
 
    <summary><b>Install linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
 
-   **Installation on a Debian system:**
+   ### Installation on a Debian family system <img src="https://github.com/user-attachments/assets/6bf74c2c-c8bc-4ffd-9fa4-ba1d89de0b27" width="18" /> <img src="https://github.com/user-attachments/assets/f11293d4-405b-4df2-aae0-4189065ddf7b" width="18" />
 
-   1. Add linupdate repository key:
+   Add linupdate repository key:
 
    ```
    curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
    ```
 
-   2. Add linupdate repository:
+   Add linupdate repository:
 
    <details>
-      <summary><b>Debian 12 (Bookworm)</b></summary>
+      <summary><b>Debian 12 (Bookworm)</b> <img src="https://github.com/user-attachments/assets/6bf74c2c-c8bc-4ffd-9fa4-ba1d89de0b27" width="18" /></summary>
       <br>
 
    ```
@@ -44,7 +43,7 @@ DEB and RPM packages are hosted on my personal repository.
    </details>
 
    <details>
-      <summary><b>Debian 11 (Bullseye)</b></summary>
+      <summary><b>Debian 11 (Bullseye)</b> <img src="https://github.com/user-attachments/assets/6bf74c2c-c8bc-4ffd-9fa4-ba1d89de0b27" width="18" /></summary>
       <br>
 
    ```
@@ -53,7 +52,7 @@ DEB and RPM packages are hosted on my personal repository.
    </details>
 
    <details>
-      <summary><b>Ubuntu 24.04 (Noble)</b></summary>
+      <summary><b>Ubuntu 24.04 (Noble)</b> <img src="https://github.com/user-attachments/assets/f11293d4-405b-4df2-aae0-4189065ddf7b" width="18" /></summary>
       <br>
 
    ```
@@ -62,7 +61,7 @@ DEB and RPM packages are hosted on my personal repository.
    </details>
 
    <details>
-      <summary><b>Ubuntu 22.04 (Jammy)</b></summary>
+      <summary><b>Ubuntu 22.04 (Jammy)</b> <img src="https://github.com/user-attachments/assets/f11293d4-405b-4df2-aae0-4189065ddf7b" width="18" /></summary>
       <br>
 
    ```
@@ -70,18 +69,18 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    </details>
 
-   3. Install:
+   Install:
 
    ```
    apt update && apt install linupdate
    ```
 
-   **Installation on a RHEL/CentOS system:**
+   ### Installation on a RHEL family system <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" />
 
-   1. Add linupdate repository:
+   Add linupdate repository:
 
    <details>
-      <summary><b>RHEL 8 and derivatives</b></summary>
+      <summary><b>RHEL 8 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
       <br>
 
    ```
@@ -95,7 +94,7 @@ DEB and RPM packages are hosted on my personal repository.
    </details>
 
    <details>
-      <summary><b>RHEL 9 and derivatives</b></summary>
+      <summary><b>RHEL 9 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
       <br>
 
    ```
@@ -108,7 +107,7 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    </details>
 
-   2. Install:
+   Install:
 
    ```
    dnf install linupdate
@@ -118,17 +117,16 @@ DEB and RPM packages are hosted on my personal repository.
 <details>
 
    <summary><b>Install linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /> for older OS</summary>
-   <br>
 
-   **Installation on a Debian system:**
+   ### Installation on a Debian family system <img src="https://github.com/user-attachments/assets/6bf74c2c-c8bc-4ffd-9fa4-ba1d89de0b27" width="18" /> <img src="https://github.com/user-attachments/assets/f11293d4-405b-4df2-aae0-4189065ddf7b" width="18" />
 
-   1. Add linupdate repository key:
+   Add linupdate repository key:
 
    ```
    curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
    ```
 
-   2. Add linupdate repository:
+   Add linupdate repository:
 
    <details>
       <summary><b>Debian 10 (Buster)</b></summary>
@@ -139,18 +137,18 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    </details>
 
-   3. Install:
+   Install:
 
    ```
    apt update && apt install linupdate
    ```
 
-   **Installation on a RHEL/CentOS system:**
+   ### Installation on a RHEL/CentOS system <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" />
 
-   1. Add linupdate repository:
+   Add linupdate repository:
 
    <details>
-      <summary><b>RHEL 7 and derivatives</b></summary>
+      <summary><b>RHEL 7 and derivatives (CentOS)</b></summary>
       <br>
 
    ```
@@ -163,7 +161,7 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    </details>
 
-   2. Install:
+   Install:
 
    ```
    yum install linupdate
