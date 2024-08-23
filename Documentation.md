@@ -21,6 +21,102 @@ DEB and RPM packages are hosted on my personal repository.
 
 <details>
 
+   <summary><b>Install linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
+   <br>
+
+   **Installation on a Debian system:**
+
+   1. Add linupdate repository key:
+
+   ```
+   curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
+   ```
+
+   2. Add linupdate repository:
+
+   <details>
+      <summary><b>Debian 12 (Bookworm)</b></summary>
+      <br>
+
+   ```
+   echo "deb https://packages.bespin.ovh/repo/linupdate3/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
+   ```
+   </details>
+
+   <details>
+      <summary><b>Debian 11 (Bullseye)</b></summary>
+      <br>
+
+   ```
+   echo "deb https://packages.bespin.ovh/repo/linupdate3/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
+   ```
+   </details>
+
+   <details>
+      <summary><b>Ubuntu 24.04 (Noble)</b></summary>
+      <br>
+
+   ```
+   echo "deb https://packages.bespin.ovh/repo/linupdate3/noble/main_prod noble main" > /etc/apt/sources.list.d/linupdate.list
+   ```
+   </details>
+
+   <details>
+      <summary><b>Ubuntu 22.04 (Jammy)</b></summary>
+      <br>
+
+   ```
+   echo "deb https://packages.bespin.ovh/repo/linupdate3/jammy/main_prod jammy main" > /etc/apt/sources.list.d/linupdate.list
+   ```
+   </details>
+
+   3. Install:
+
+   ```
+   apt update && apt install linupdate
+   ```
+
+   **Installation on a RHEL/CentOS system:**
+
+   1. Add linupdate repository:
+
+   <details>
+      <summary><b>RHEL 8 and derivatives</b></summary>
+      <br>
+
+   ```
+   echo -e "[repomanager-linupdate3-el8_prod]
+   name=linupdate3-el8 repo on packages.bespin.ovh
+   baseurl=https://packages.bespin.ovh/repo/linupdate3-el8_prod
+   enabled=1
+   gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+   gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+   ```
+   </details>
+
+   <details>
+      <summary><b>RHEL 9 and derivatives</b></summary>
+      <br>
+
+   ```
+   echo -e "[repomanager-linupdate3-el9_prod]
+   name=linupdate3-el9 repo on packages.bespin.ovh
+   baseurl=https://packages.bespin.ovh/repo/linupdate3-el9_prod
+   enabled=1
+   gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+   gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+   ```
+   </details>
+
+   2. Install:
+
+   ```
+   dnf install linupdate
+   ```
+</details>
+
+<details>
+
    <summary><b>Install linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /> for older OS</summary>
    <br>
 
@@ -34,27 +130,23 @@ DEB and RPM packages are hosted on my personal repository.
 
    2. Add linupdate repository:
 
+   Debian 10 (Buster)
+
    ```
-   # For Debian 12
-   echo "deb https://packages.bespin.ovh/repo/linupdate/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
-
-   # For Debian 11
-   echo "deb https://packages.bespin.ovh/repo/linupdate/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
-
-   # For Debian 10
    echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
    ```
 
-   3. Update and install:
+   3. Install:
 
    ```
-   apt update
-   apt install linupdate
+   apt update && apt install linupdate
    ```
 
-   **Installation on a Redhat/CentOS system:**
+   **Installation on a RHEL/CentOS system:**
 
    1. Add linupdate repository:
+
+   RHEL 7 and derivatives
 
    ```
    echo -e "[linupdate]
@@ -70,15 +162,6 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    yum install linupdate
    ```
-
-</details>
-
-<details>
-
-   <summary><b>Install linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   COMING SOON
 
 </details>
 
