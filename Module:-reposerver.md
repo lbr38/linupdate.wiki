@@ -337,7 +337,7 @@ systemctl status linupdate
    <br>
 
    ```
-   linupdate --mod-configure reposerver --agent-enable
+   linupdate --mod-configure reposerver --agent-enable true
    ```
 </details>
 
@@ -424,7 +424,7 @@ Here is a quick setup example to register a host to a reposerver, retrieve its c
    linupdate --mod-configure reposerver --send-all-info
 
    # Enable reposerver agent
-   linupdate --mod-configure reposerver --agent-enable
+   linupdate --mod-configure reposerver --agent-enable true
 
    # Make sure to retrieve packages configuration and repositories from the reposerver (default: true)
    linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
