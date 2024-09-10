@@ -339,6 +339,8 @@ linupdate --restart-service httpd,mysql
 
 By default, linupdate will use ``one_by_one`` method to update packages, meaning that it will update packages one by one (using one dnf or apt command **per** package). Another ``global`` method is available to update all packages at once (using one dnf or apt command for **all** packages).
 
+Recommended method: ``one_by_one``.
+
 ```
 linupdate --set-update-method <one_by_one/global>
 ```
