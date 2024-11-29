@@ -28,7 +28,7 @@ DEB and RPM packages are hosted on my personal repository.
    Add linupdate repository key:
 
    ```
-   curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
+   curl -sS https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.repomanager.net.gpg
    ```
 
    Add linupdate repository:
@@ -38,7 +38,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.bespin.ovh/repo/linupdate3/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/linupdate3/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -47,7 +47,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.bespin.ovh/repo/linupdate3/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/linupdate3/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -56,7 +56,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.bespin.ovh/repo/linupdate3/noble/main_prod noble main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/linupdate3/noble/main_prod noble main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -65,7 +65,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.bespin.ovh/repo/linupdate3/jammy/main_prod jammy main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/linupdate3/jammy/main_prod jammy main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -85,10 +85,10 @@ DEB and RPM packages are hosted on my personal repository.
 
    ```
    echo -e "[repomanager-linupdate3-el8_prod]
-   name=linupdate3-el8 repo on packages.bespin.ovh
-   baseurl=https://packages.bespin.ovh/repo/linupdate3-el8_prod
+   name=linupdate3-el8 repo on packages.repomanager.net
+   baseurl=https://packages.repomanager.net/repo/linupdate3-el8_prod
    enabled=1
-   gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+   gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
    ```
    </details>
@@ -99,10 +99,10 @@ DEB and RPM packages are hosted on my personal repository.
 
    ```
    echo -e "[repomanager-linupdate3-el9_prod]
-   name=linupdate3-el9 repo on packages.bespin.ovh
-   baseurl=https://packages.bespin.ovh/repo/linupdate3-el9_prod
+   name=linupdate3-el9 repo on packages.repomanager.net
+   baseurl=https://packages.repomanager.net/repo/linupdate3-el9_prod
    enabled=1
-   gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+   gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
    ```
    </details>
@@ -123,7 +123,7 @@ DEB and RPM packages are hosted on my personal repository.
    Add linupdate repository key:
 
    ```
-   curl -sS https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.bespin.ovh.gpg
+   curl -sS https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/packages.repomanager.net.gpg
    ```
 
    Add linupdate repository:
@@ -133,7 +133,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.bespin.ovh/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -153,10 +153,10 @@ DEB and RPM packages are hosted on my personal repository.
 
    ```
    echo -e "[linupdate]
-   name=linupdate repo on packages.bespin.ovh
-   baseurl=https://packages.bespin.ovh/repo/linupdate_prod
+   name=linupdate repo on packages.repomanager.net
+   baseurl=https://packages.repomanager.net/repo/linupdate_prod
    enabled=1
-   gpgkey=https://packages.bespin.ovh/repo/gpgkeys/packages.bespin.ovh.pub
+   gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
    ```
    </details>
