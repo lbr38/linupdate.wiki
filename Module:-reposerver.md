@@ -381,7 +381,7 @@ Here is a quick setup example to register a host to a reposerver, retrieve its c
    linupdate --mod-enable reposerver
 
    # Configure target reposerver URL
-   linupdate --mod-configure reposerver --url https://reposerver.localhost --fail-level 3
+   linupdate --mod-configure reposerver --url https://<url-to-Repomanager-server> --fail-level 3
 
    # Register the host to the reposerver (the host should be visible in Repomanager after that)
    linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
@@ -415,7 +415,7 @@ Here is a quick setup example to register a host to a reposerver, retrieve its c
    linupdate --mod-enable reposerver
 
    # Configure target reposerver URL
-   linupdate --mod-configure reposerver --url https://reposerver.localhost
+   linupdate --mod-configure reposerver --url https://<url-to-Repomanager-server>
 
    # Register the host to the reposerver (the host should be visible in Repomanager after that)
    linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
