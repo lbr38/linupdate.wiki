@@ -77,6 +77,8 @@ DEB and RPM packages are hosted on my personal repository.
 
    ### Installation on a RHEL family system <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" />
 
+   <b>Important:</b> Be sure to have EPEL repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) as it provides the necessary python3 packages.
+
    Add linupdate repository:
 
    <details>
