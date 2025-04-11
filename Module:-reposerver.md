@@ -83,7 +83,7 @@ linupdate --mod-configure reposerver --help
 
 Follow the steps below to configure the reposerver module and register a host to Repomanager.
 
-You can also check the <a href="https://github.com/lbr38/linupdate/wiki/Module%3A-reposerver/_edit#quick-setup-example">Quick setup example</a> at the end of this page.
+You can also check the <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#quick-setup-example">Quick setup example</a> at the end of this page.
 
 ### Enable reposerver module
 
