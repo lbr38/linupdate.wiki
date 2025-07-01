@@ -43,7 +43,7 @@ linupdate --mod-configure reposerver --help
 ```
 
 ```
- Available options:
+Available options:
 
     Name                                                              Description
 --  ----------------------------------------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -62,6 +62,7 @@ linupdate --mod-configure reposerver --help
     --get-packages-conf-from-reposerver [true|false]                  If enabled, packages exclusions will be retrieved from the reposerver
     --get-repos-from-reposerver [true|false]                          If enabled, repositories configuration will be retrieved from the reposerver
     --remove-existing-repos [true|false]                              If enabled, existing repositories will be removed before adding the new ones
+    --source-repo-format [standard, deb822]                           Specify the source repository format to use under /etc/apt/sources.list.d/ (for Debian based OS only) (default: standard)
     
     Retrieving data from reposerver
     
