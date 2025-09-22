@@ -86,9 +86,9 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo -e "[repomanager-linupdate3-el8_prod]
-   name=linupdate3-el8 repo on packages.repomanager.net
-   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3-el8/8/prod
+   echo -e "[linupdate3]
+   name=linupdate3 repo on packages.repomanager.net
+   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/8/prod
    enabled=1
    gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
@@ -100,9 +100,9 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo -e "[repomanager-linupdate3-el9_prod]
-   name=linupdate3-el9 repo on packages.repomanager.net
-   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3-el9/9/prod
+   echo -e "[linupdate3]
+   name=linupdate3 repo on packages.repomanager.net
+   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/9/prod
    enabled=1
    gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
