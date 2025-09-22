@@ -38,7 +38,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.repomanager.net/repo/linupdate3/bookworm/main_prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/deb/linupdate3/bookworm/main/prod bookworm main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -47,7 +47,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.repomanager.net/repo/linupdate3/bullseye/main_prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/deb/linupdate3/bullseye/main/prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -56,7 +56,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.repomanager.net/repo/linupdate3/noble/main_prod noble main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/deb/linupdate3/noble/main/prod noble main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -65,7 +65,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.repomanager.net/repo/linupdate3/jammy/main_prod jammy main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/deb/linupdate3/jammy/main/prod jammy main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -88,7 +88,7 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    echo -e "[repomanager-linupdate3-el8_prod]
    name=linupdate3-el8 repo on packages.repomanager.net
-   baseurl=https://packages.repomanager.net/repo/linupdate3-el8_prod
+   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3-el8/8/prod
    enabled=1
    gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
@@ -102,7 +102,7 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    echo -e "[repomanager-linupdate3-el9_prod]
    name=linupdate3-el9 repo on packages.repomanager.net
-   baseurl=https://packages.repomanager.net/repo/linupdate3-el9_prod
+   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3-el9/9/prod
    enabled=1
    gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
@@ -135,7 +135,7 @@ DEB and RPM packages are hosted on my personal repository.
       <br>
 
    ```
-   echo "deb https://packages.repomanager.net/repo/linupdate/buster/main_prod buster main" > /etc/apt/sources.list.d/linupdate.list
+   echo "deb https://packages.repomanager.net/repo/deb/linupdate/buster/main/prod buster main" > /etc/apt/sources.list.d/linupdate.list
    ```
    </details>
 
@@ -156,7 +156,7 @@ DEB and RPM packages are hosted on my personal repository.
    ```
    echo -e "[linupdate]
    name=linupdate repo on packages.repomanager.net
-   baseurl=https://packages.repomanager.net/repo/linupdate_prod
+   baseurl=https://packages.repomanager.net/repo/rpm/linupdate/8/prod
    enabled=1
    gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
