@@ -5,13 +5,13 @@
 
 **linupdate** ``3`` is regulary tested and should run fine on following systems (**python3** required):
 
-- **Debian 11, 12** and derivatives (Ubuntu, Mint, ...)
-- **CentOS 8, 9** and derivatives (Rocky, Alma, ...)
+- **Debian 11, 12** and derivatives (Ubuntu, Linux Mint, ...)
+- **CentOS 9, 10** and derivatives (Rocky Linux, Alma Linux, ...)
 
 Older OS can still run **linupdate** ``2.x.x`` (bash version) but will not be supported anymore:
 
 - **Debian 10**
-- **CentOS 7**
+- **CentOS 7, 8**
 
 ## Package installation
 
