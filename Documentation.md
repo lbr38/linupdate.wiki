@@ -6,12 +6,14 @@
 **linupdate** ``3`` is regulary tested and should run fine on following systems (**python3** required):
 
 - **Debian 11, 12** and derivatives (Ubuntu, Linux Mint, ...)
-- **CentOS 9, 10** and derivatives (Rocky Linux, Alma Linux, ...)
+- **RHEL 9, 10** and derivatives (CentOS, Rocky Linux, Alma Linux, ...)
+
+RHEL 8 and derivatives are not supported anymore.
 
 Older OS can still run **linupdate** ``2.x.x`` (bash version) but will not be supported anymore:
 
 - **Debian 10**
-- **CentOS 7, 8**
+- **CentOS 7**
 
 ## Package installation
 
@@ -82,20 +84,6 @@ DEB and RPM packages are hosted on my personal repository.
    Add linupdate repository:
 
    <details>
-      <summary><b>RHEL 8 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
-      <br>
-
-   ```
-   echo -e "[linupdate3]
-   name=linupdate3 repo on packages.repomanager.net
-   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/8/prod
-   enabled=1
-   gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
-   gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
-   ```
-   </details>
-
-   <details>
       <summary><b>RHEL 9 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
       <br>
 
@@ -103,6 +91,20 @@ DEB and RPM packages are hosted on my personal repository.
    echo -e "[linupdate3]
    name=linupdate3 repo on packages.repomanager.net
    baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/9/prod
+   enabled=1
+   gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
+   gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+   ```
+   </details>
+
+   <details>
+      <summary><b>RHEL 10 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
+      <br>
+
+   ```
+   echo -e "[linupdate3]
+   name=linupdate3 repo on packages.repomanager.net
+   baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/10/prod
    enabled=1
    gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
    gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
