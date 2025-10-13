@@ -76,7 +76,7 @@ Add linupdate repository:
    <summary><b>RHEL 9 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
    <br>
 
-<b>Important:</b> Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) and also the `CRB` repository, as it provides the necessary python3 packages.
+<b>Important:</b> Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) and also the `CRB` (CodeReady Linux Builder) repository, as it provides the necessary python3 packages.
 
 ```
 echo -e "[linupdate3]
@@ -92,7 +92,7 @@ gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
    <summary><b>RHEL 10 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
    <br>
 
-<b>Important:</b> Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) as it provides the necessary python3 packages.
+<b>Important:</b> Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) and also the `CRB` (CodeReady Linux Builder) repository, as it provides the necessary python3 packages.
 
 ```
 echo -e "[linupdate3]
