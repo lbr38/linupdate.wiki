@@ -18,19 +18,22 @@ If enabled, an agent on the host can regulary send those informations to the rep
 
 The **MANAGE HOSTS** tab regroups all hosts that have sent their informations:
 
-![alt text](https://github.com/user-attachments/assets/56e5709d-ee10-42f7-957e-6ddca9ff667f)
+![Hosts overview](https://assets.repomanager.net/repomanager/usage/hosts/overview.png)
 
-![alt text](https://github.com/user-attachments/assets/2631816d-1b52-4464-9c73-df0fc26d59e4)
+![Host details](https://assets.repomanager.net/repomanager/usage/hosts/host-dashboard.png)
 
 
 ### Managing profiles
 
-The **MANAGE PROFILES** tab provides a way to create configuration profiles for hosts executing ``linupdate``.
+The **Profiles** panel provides a way to create configuration profiles for hosts executing ``linupdate``.
+
+
+![Profiles button](https://assets.repomanager.net/repomanager/usage/hosts/profiles-btn.png)
 
 - A profile can define packages to exclude from updates, services to restart after an update, and repositories the hosts will have access to. It's a convenient way to manage multiple hosts with the same configuration and limit the risks on critical packages updates.
 - Every time ``linupdate`` is executed on the host, it gets its profile configuration (including repositories and package exclusions) from its reposerver.
 
-![alt text](https://github.com/user-attachments/assets/56ba2c08-7b80-4224-8188-f8f60c6b661b)
+![Profiles panel](https://assets.repomanager.net/repomanager/usage/hosts/edit-profile.png)
 
 ---
 
