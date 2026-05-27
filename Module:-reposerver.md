@@ -1,6 +1,6 @@
 The linupdate ``reposerver`` module provides a connection between linupdate and a <a href="https://github.com/lbr38/repomanager">Repomanager</a> server.
 
-The ``Manage hosts`` and ``Manage profiles`` parameters must be enabled in Repomanager.
+The ``Manage hosts`` parameter must be enabled in Repomanager settings.
 
 ## Repomanager preview
 
@@ -56,6 +56,7 @@ Available options:
     --ip [IP]                                                         Specify an alternative local IP address to use to authenticate to the reposerver (default: will use the public IP address)
     --register                                                        Register this host to the reposerver (--api-key required)
     --unregister                                                      Unregister this host from the reposerver
+    --verify-ssl [true|false]                                         Enable or disable SSL certificate verification for requests to the reposerver (default: true)
     
     Configuring retrieval from reposerver (using configured profile)
     
@@ -96,38 +97,9 @@ linupdate --mod-enable reposerver
 
 ### Configure target reposerver URL
 
-<details>
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
-
-   Configure target reposerver URL and fail-level.
-
-   ```
-   linupdate --mod-configure reposerver --url https://REPOMANAGER_URL --fail-level 3
-   ```
-
-   **Notes**:
-
-   - ``--fail-level`` defines the module criticality (between 1 and 3):
-
-      1: linupdate stops no matter the module error (disabled module, the target reposerver does not handle the same package type, minor or critical error...)
-      
-      2: linupdate stops on module critical error (continues on minor error)
-      
-      3: linupdate continues even in case of module critical error
-
-</details>
-
-<details>
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   Configure target reposerver URL
-
-   ```
-   linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
+```
 
 ---
 
@@ -144,29 +116,10 @@ linupdate --mod-configure reposerver --api-key <API-KEY> --register
 
 From here, the host should become visible in the **MANAGE HOSTS** tab on Repomanager. You can now send host's informations to the reposerver:
 
-<details>
-
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-general-status    # send general informations 
-   linupdate --mod-configure reposerver --send-packages-status   # send packages informations (available updates, installed...)
-   linupdate --mod-configure reposerver --send-full-history      # send packages history
-   ```
-</details>
-
-<details>
-
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-general-info    # send general informations 
-   linupdate --mod-configure reposerver --send-packages-info   # send packages informations
-   ```
-</details>
-
+```
+linupdate --mod-configure reposerver --send-general-info    # send general informations 
+linupdate --mod-configure reposerver --send-packages-info   # send packages informations
+```
 
 You can enable reposerver agent to regulary send those informations. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent">Enable reposerver agent</a>
 
@@ -176,25 +129,9 @@ You can enable reposerver agent to regulary send those informations. See <a href
 
 ### Send general informations to the reposerver
 
-<details>
-
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-general-status
-   ```
-</details>
-
-<details>
-
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-general-info
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --send-general-info
+```
 
 ---
 
@@ -202,26 +139,9 @@ You can enable reposerver agent to regulary send those informations. See <a href
 
 It will send all packages informations and history (installed, updated, uninstalled...)
 
-<details>
-
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-packages-status
-   linupdate --mod-configure reposerver --send-full-history
-   ```
-</details>
-
-<details>
-
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-packages-info
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --send-packages-info
+```
 
 ---
 
@@ -229,25 +149,9 @@ It will send all packages informations and history (installed, updated, uninstal
 
 Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-general-informations-to-the-reposerver">Send general informations to the reposerver</a> and <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send-packages-informations-to-the-reposerver">Send packages informations to the reposerver</a>
 
-<details>
-
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-full-status
-   ```
-</details>
-
-<details>
-
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --send-all-info
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --send-all-info
+```
 
 ---
 
@@ -255,27 +159,11 @@ Same as <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#send
 
 When enabled, linupdate will get its packages configuration (packages exclusions) from the reposerver.
 
-<details>
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
+Possible values: ``true`` / ``false`` (default: ``true``)
 
-   Possible values: ``yes`` / ``no`` (default: ``yes``)
-
-   ```
-   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
-   ```
-</details>
-
-<details>
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   Possible values: ``true`` / ``false`` (default: ``true``)
-
-   ```
-   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
+```
 
 ---
 
@@ -283,27 +171,11 @@ When enabled, linupdate will get its packages configuration (packages exclusions
 
 When enabled, linupdate will get its repos configuration from the reposerver.
 
-<details>
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
+Possible values: ``true`` / ``false`` (default: ``true``)
 
-   Possible values: ``yes`` / ``no`` (default: ``yes``)
-
-   ```
-   linupdate --mod-configure reposerver --get-repos-from-reposerver yes
-   ```
-</details>
-
-<details>
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   Possible values: ``true`` / ``false`` (default: ``true``)
-
-   ```
-   linupdate --mod-configure reposerver --get-repos-from-reposerver true
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --get-repos-from-reposerver true
+```
 
 ---
 
@@ -314,7 +186,7 @@ When enabled, the reposerver agent will regulary send informations to **Repomana
 - Host's general informations (OS, version, kernel..)
 - Host's packages informations (installed, available...) and history (installation, update, uninstallation...)
 
-Make sure that linupdate service is running :
+Make sure that linupdate service is running:
 
 ```
 systemctl status linupdate
@@ -324,23 +196,9 @@ systemctl status linupdate
 
 ### Enable reposerver agent
 
-<details>
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --enable-agent
-   ```
-</details>
-
-<details>
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   ```
-   linupdate --mod-configure reposerver --agent-enable true
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --agent-enable true
+```
 
 ---
 
@@ -352,16 +210,11 @@ Repomanager can request the host to execute specific actions, including:
 - Requesting the host to send its general informations.
 - Requesting the host to send its packages informations.
 
-<details>
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
+Possible values: ``true`` / ``false`` (default: ``true``)
 
-   Possible values: ``true`` / ``false`` (default: ``true``)
-
-   ```
-   linupdate --mod-configure reposerver --agent-listen-enable true
-   ```
-</details>
+```
+linupdate --mod-configure reposerver --agent-listen-enable true
+```
 
 ---
 
@@ -369,72 +222,33 @@ Repomanager can request the host to execute specific actions, including:
 
 Here is a quick setup example to register a host to a reposerver, retrieve its configuration and send its informations.
 
-<details>
-   <summary><b>Linupdate 2.x </b> <img src="https://github.com/user-attachments/assets/0aa865ae-4bb2-4b84-bd33-56105fd80873" width="18" /></summary>
-   <br>
+```
+# First set linupdate profile and environment to match a Repomanager profile and environment
+linupdate --profile app-server
+linupdate --env prod
 
-   ```
-   # First set linupdate profile and environment to match a Repomanager profile and environment
-   linupdate --profile app-server
-   linupdate --env prod
+# Enable reposerver module
+linupdate --mod-enable reposerver
 
-   # Enable reposerver module
-   linupdate --mod-enable reposerver
+# Configure target reposerver URL
+linupdate --mod-configure reposerver --url https://<url-to-Repomanager-server>
 
-   # Configure target reposerver URL
-   linupdate --mod-configure reposerver --url https://<url-to-Repomanager-server> --fail-level 3
+# Register the host to the reposerver (the host should be visible in Repomanager after that)
+linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
 
-   # Register the host to the reposerver (the host should be visible in Repomanager after that)
-   linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
+# Send all informations to the reposerver
+linupdate --mod-configure reposerver --send-all-info
 
-   # Send all informations to the reposerver
-   linupdate --mod-configure reposerver --send-full-status
+# Enable reposerver agent
+linupdate --mod-configure reposerver --agent-enable true
 
-   # Enable reposerver agent and restart linupdate service to apply changes
-   linupdate --mod-configure reposerver --enable-agent
-   systemctl restart linupdate
+# Make sure to retrieve packages configuration and repositories from the reposerver (default: true)
+linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
+linupdate --mod-configure reposerver --get-repos-from-reposerver true
 
-   # Make sure to retrieve packages configuration and repositories from the reposerver
-   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver yes
-   linupdate --mod-configure reposerver --get-repos-from-reposerver yes
+# But make sure to keep existing repositories when retrieving those from the reposerver (default: true)
+linupdate --mod-configure reposerver --remove-existing-repos false
 
-   # Perform packages update
-   linupdate
-   ```
-</details>
-
-<details>
-   <summary><b>Linupdate 3.x</b> <img src="https://github.com/user-attachments/assets/96a36b42-254e-4e25-aa0d-cb159989c9e7" width="18" /></summary>
-   <br>
-
-   ```
-   # First set linupdate profile and environment to match a Repomanager profile and environment
-   linupdate --profile app-server
-   linupdate --env prod
-
-   # Enable reposerver module
-   linupdate --mod-enable reposerver
-
-   # Configure target reposerver URL
-   linupdate --mod-configure reposerver --url https://<url-to-Repomanager-server>
-
-   # Register the host to the reposerver (the host should be visible in Repomanager after that)
-   linupdate --mod-configure reposerver --api-key ak_xxxxxx --register
-
-   # Send all informations to the reposerver
-   linupdate --mod-configure reposerver --send-all-info
-
-   # Enable reposerver agent
-   linupdate --mod-configure reposerver --agent-enable true
-
-   # Make sure to retrieve packages configuration and repositories from the reposerver (default: true)
-   linupdate --mod-configure reposerver --get-packages-conf-from-reposerver true
-   linupdate --mod-configure reposerver --get-repos-from-reposerver true
-
-   # But make sure to keep existing repositories when retrieving those from the reposerver (default: true)
-   linupdate --mod-configure reposerver --remove-existing-repos false
-
-   # Perform packages update
-   linupdate
-   ```
-</details>
+# Perform packages update
+linupdate
+```
