@@ -105,10 +105,11 @@ linupdate --mod-configure reposerver --url https://REPOMANAGER_URL
 
 ### Register a host to a reposerver
 
+Prerequisites:
+
 - ``reposerver`` module must be enabled. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-module">Enable reposerver module</a>
 - Target reposerver URL must be configured. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#configure-target-reposerver-url">Configure target reposerver URL</a>
-
-You can then register the host to the reposerver and retrieve an authentication id + token (you'll need an API key from a Repomanager user):
+- An API key from a Repomanager user
 
 ```
 linupdate --mod-configure reposerver --api-key <API-KEY> --register
@@ -121,7 +122,7 @@ linupdate --mod-configure reposerver --send-general-info    # send general infor
 linupdate --mod-configure reposerver --send-packages-info   # send packages informations
 ```
 
-You can enable reposerver agent to regulary send those informations. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent">Enable reposerver agent</a>
+You can enable the `reposerver` agent to regulary send those informations. See <a href="https://github.com/lbr38/linupdate/wiki/Module:-reposerver#enable-reposerver-agent">Enable reposerver agent</a>
 
 ---
 
