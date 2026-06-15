@@ -5,7 +5,7 @@
 
 **linupdate** is regulary tested and should run fine on following systems (**python3** required):
 
-- **Debian 11, 12** and derivatives (Ubuntu, Linux Mint, ...)
+- **Debian 11, 12, 13** and derivatives (Ubuntu, Linux Mint, ...)
 - **RHEL 9, 10** and derivatives (CentOS, Rocky Linux, Alma Linux, ...)
 
 RHEL 8 and derivatives are not supported anymore.
@@ -27,6 +27,15 @@ curl -sS https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.
 Add linupdate repository:
 
 <details>
+   <summary><b>Debian 13 (Trixie)</b> <img src="https://github.com/user-attachments/assets/6bf74c2c-c8bc-4ffd-9fa4-ba1d89de0b27" width="18" /></summary>
+   <br>
+
+```
+echo "deb https://packages.repomanager.net/repo/deb/linupdate3/trixie/main/prod trixie main" > /etc/apt/sources.list.d/linupdate.list
+```
+</details>
+
+<details>
    <summary><b>Debian 12 (Bookworm)</b> <img src="https://github.com/user-attachments/assets/6bf74c2c-c8bc-4ffd-9fa4-ba1d89de0b27" width="18" /></summary>
    <br>
 
@@ -41,6 +50,15 @@ echo "deb https://packages.repomanager.net/repo/deb/linupdate3/bookworm/main/pro
 
 ```
 echo "deb https://packages.repomanager.net/repo/deb/linupdate3/bullseye/main/prod bullseye main" > /etc/apt/sources.list.d/linupdate.list
+```
+</details>
+
+<details>
+   <summary><b>Ubuntu 26.04 (Resolute)</b> <img src="https://github.com/user-attachments/assets/f11293d4-405b-4df2-aae0-4189065ddf7b" width="18" /></summary>
+   <br>
+
+```
+echo "deb https://packages.repomanager.net/repo/deb/linupdate3/resolute/main/prod resolute main" > /etc/apt/sources.list.d/linupdate.list
 ```
 </details>
 
@@ -73,22 +91,6 @@ apt update && apt install linupdate
 Add linupdate repository:
 
 <details>
-   <summary><b>RHEL 9 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
-   <br>
-
-<b>Important:</b> Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) and also the `CRB` (CodeReady Linux Builder) repository, as it provides the necessary python3 packages.
-
-```
-echo -e "[linupdate3]
-name=linupdate3 repo on packages.repomanager.net
-baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/9/prod
-enabled=1
-gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
-gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
-```
-</details>
-
-<details>
    <summary><b>RHEL 10 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
    <br>
 
@@ -98,6 +100,22 @@ gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
 echo -e "[linupdate3]
 name=linupdate3 repo on packages.repomanager.net
 baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/10/prod
+enabled=1
+gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
+gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+```
+</details>
+
+<details>
+   <summary><b>RHEL 9 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
+   <br>
+
+<b>Important:</b> Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...) and also the `CRB` (CodeReady Linux Builder) repository, as it provides the necessary python3 packages.
+
+```
+echo -e "[linupdate3]
+name=linupdate3 repo on packages.repomanager.net
+baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/9/prod
 enabled=1
 gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
 gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
