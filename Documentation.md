@@ -80,7 +80,7 @@ echo "deb https://packages.repomanager.net/repo/deb/linupdate3/jammy/main/prod j
 ```
 </details>
 
-Install:
+Install linupdate:
 
 ```
 apt update && apt install linupdate
@@ -122,7 +122,30 @@ gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
 ```
 </details>
 
-Install:
+<details>
+   <summary><b>RHEL 8 and derivatives (CentOS, Alma, Rocky ...)</b> <img src="https://github.com/user-attachments/assets/f14deb0d-bf59-4147-844b-b8a2762f7f13" width="18" /> <img src="https://github.com/user-attachments/assets/37f6b9ea-ee18-4df0-8c0f-694915283b6b" width="18" /></summary>
+   <br>
+
+<b>Important:</b> RHEL 8 is not supported anymore. You can still install linupdate but you may encounter some issues (with no support). Make sure to have `EPEL` repository enabled (Fedora EPEL, CentOS EPEL, Oracle EPEL or whatever...).
+
+First, install additional python dependencies:
+
+```
+dnf install python3-dataclasses python3-typing-extensions
+```
+
+```
+echo -e "[linupdate3]
+name=linupdate3 repo on packages.repomanager.net
+baseurl=https://packages.repomanager.net/repo/rpm/linupdate3/8/prod
+enabled=1
+gpgkey=https://packages.repomanager.net/repo/gpgkeys/packages.repomanager.net.pub
+gpgcheck=1" > /etc/yum.repos.d/linupdate.repo
+```
+</details>
+
+
+Install linupdate:
 
 ```
 dnf install linupdate
